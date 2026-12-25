@@ -1,0 +1,72 @@
+import { useEffect } from 'react'
+import { MotionConfig } from 'motion/react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Journey from './components/Journey'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+import CaseStudy from './pages/CaseStudy'
+import NotFound from './pages/NotFound'
+import { currentRoute } from './lib/routes'
+
+function BackgroundGlow() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div
+        className="absolute -top-[20%] -left-[10%] size-[60vmax] rounded-full bg-accent blur-[120px] motion-safe:animate-drift"
+        style={{ opacity: 'var(--glow-opacity)' }}
+      />
+      <div
+        className="absolute -right-[15%] -bottom-[25%] size-[45vmax] rounded-full bg-cyan blur-[140px] motion-safe:animate-drift [animation-delay:-9s]"
+        style={{ opacity: 'calc(var(--glow-opacity) * 0.5)' }}
+      />
+    </div>
+  )
+}
+
+function Home() {
+  // Arriving from another page with a #section: scroll there once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id || id === 'top') return
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
+
+  return (
+    <>
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Journey />
+      <Contact />
+    </>
+  )
+}
+
+export default function App() {
+  const route = currentRoute()
+
+  return (
+    // reducedMotion="user": respects the visitor's "reduce motion" system setting.
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <BackgroundGlow />
+      <Navbar />
+      <main id="main" tabIndex={-1} className="outline-none">
+        {route.page === 'home' && <Home />}
+        {route.page === 'case' && <CaseStudy slug={route.slug} />}
+        {route.page === 'notfound' && <NotFound />}
+      </main>
+      <Footer />
+    </MotionConfig>
+  )
+}

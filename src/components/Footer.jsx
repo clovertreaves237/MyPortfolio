@@ -1,0 +1,66 @@
+import { ArrowUp } from 'lucide-react'
+import { profile } from '../data/profile'
+import { projects } from '../data/projects'
+import { caseStudyPath, homeAnchor } from '../lib/routes'
+import BrandIcon from './BrandIcons'
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 pt-16 pb-10">
+        <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
+          <div>
+            <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              {profile.name}
+              <span className="text-accent">.</span>
+            </p>
+            <p className="mt-3 max-w-sm text-muted">{profile.title}</p>
+          </div>
+
+          <nav aria-label="Case studies">
+            <p className="mb-3 text-sm font-medium">Case studies</p>
+            <ul className="space-y-2 text-sm">
+              {projects.map((p) => (
+                <li key={p.slug}>
+                  <a href={caseStudyPath(p.slug)} className="text-muted transition-colors hover:text-fg">
+                    {p.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="mb-3 text-sm font-medium">Elsewhere</p>
+            <ul className="space-y-2 text-sm">
+              {profile.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
+                  >
+                    <BrandIcon name={s.icon} className="size-4" />
+                    {s.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+          <p className="text-sm text-muted">
+            &copy; {new Date().getFullYear()} {profile.name} ({profile.fullName})
+          </p>
+          <a href={homeAnchor('top')} className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
+            Back to top
+            <ArrowUp className="size-4 transition-transform motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
+}

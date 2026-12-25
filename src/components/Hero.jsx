@@ -1,0 +1,151 @@
+import { motion } from 'motion/react'
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react'
+import { profile } from '../data/profile'
+import { projects } from '../data/projects'
+import BrandIcon from './BrandIcons'
+
+const ease = [0.22, 1, 0.36, 1]
+const fadeUp = (delay) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease },
+})
+
+// Three rings behind the portrait: Understand, Challenge, Engineer.
+function Rings() {
+  return (
+    <svg viewBox="0 0 400 400" aria-hidden="true" className="absolute inset-0 size-full">
+      <defs>
+        <linearGradient id="ring-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--accent)" />
+          <stop offset="1" stopColor="var(--cyan)" />
+        </linearGradient>
+        <radialGradient id="ring-fill" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.35" />
+          <stop offset="0.7" stopColor="var(--accent)" stopOpacity="0.06" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="196" fill="url(#ring-fill)" />
+      <g className="origin-center motion-safe:animate-spin-slow" style={{ transformBox: 'fill-box' }}>
+        <circle cx="200" cy="200" r="190" fill="none" stroke="url(#ring-a)" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" opacity="0.9" />
+      </g>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="url(#ring-a)" strokeWidth="1.25" opacity="0.55" />
+      <circle cx="200" cy="200" r="108" fill="none" stroke="url(#ring-a)" strokeWidth="1" opacity="0.35" />
+    </svg>
+  )
+}
+
+export default function Hero() {
+  const { name, title, tagline, intro, photo, socials } = profile
+
+  return (
+    <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 md:pt-32">
+      {/* faint grid, fading out towards the edges */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+      />
+
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1.25fr_1fr] md:gap-12">
+        <div className="order-2 md:order-1">
+          <motion.p
+            {...fadeUp(0)}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1 text-sm text-muted backdrop-blur"
+          >
+            <span className="size-2 rounded-full bg-cyan" aria-hidden="true" />
+            {title}
+          </motion.p>
+
+          <motion.h1 {...fadeUp(0.08)} id="hero-title" className="text-[clamp(3.25rem,10vw,7rem)] leading-[0.92] font-bold">
+            {name.split(' ').map((word) => (
+              <span key={word} className="block">
+                {word}
+              </span>
+            ))}
+          </motion.h1>
+
+          <motion.p {...fadeUp(0.16)} className="mt-8 font-display text-xl font-medium tracking-tight text-balance sm:text-2xl">
+            {tagline.map((part, i) => (
+              <span key={part} className={i === 0 ? 'text-fg' : i === 1 ? 'text-accent-text' : 'text-cyan'}>
+                {part}{' '}
+              </span>
+            ))}
+          </motion.p>
+
+          <motion.p {...fadeUp(0.2)} className="mt-4 max-w-xl text-lg text-pretty text-muted">
+            {intro}
+          </motion.p>
+
+          <motion.div {...fadeUp(0.26)} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#projects"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-strong px-6 py-3.5 font-medium text-white shadow-lg shadow-accent/25 transition-all hover:shadow-xl hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5"
+            >
+              View my work
+              <ArrowDown className="size-4 transition-transform motion-safe:group-hover:translate-y-0.5" aria-hidden="true" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/50 px-6 py-3.5 font-medium backdrop-blur transition-all hover:border-accent/60 motion-safe:hover:-translate-y-0.5"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              Contact me
+            </a>
+          </motion.div>
+
+          <motion.ul {...fadeUp(0.32)} className="mt-8 flex items-center gap-2" aria-label="Social profiles">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.label} (opens in a new tab)`}
+                  className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+                >
+                  <BrandIcon name={s.icon} className="size-[18px]" />
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.1, ease }}
+          className="relative order-1 mx-auto w-64 sm:w-72 md:order-2 md:w-full md:max-w-md"
+        >
+          <div className="relative aspect-[4/5]">
+            <div className="absolute inset-x-0 top-[4%] aspect-square">
+              <Rings />
+            </div>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-x-0 bottom-0 mx-auto w-[86%] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
+            />
+          </div>
+
+          <a
+            href="#projects"
+            className="group absolute bottom-[12%] -left-2 hidden items-center gap-2 rounded-2xl border border-border bg-bg/70 px-4 py-3 text-sm shadow-xl backdrop-blur-xl transition-colors hover:border-accent/50 sm:inline-flex md:-left-6"
+          >
+            <span className="font-display text-2xl leading-none font-semibold">{projects.length}</span>
+            <span className="leading-tight text-muted">
+              live
+              <br />
+              projects
+            </span>
+            <ArrowRight className="size-4 text-muted transition-transform group-hover:text-fg motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  )
+}

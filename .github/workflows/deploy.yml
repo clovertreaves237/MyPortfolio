@@ -1,0 +1,79 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Check the live project sites every 6 hours and redeploy if they changed.
+  schedule:
+    - cron: '17 */6 * * *'
+  # "Run workflow" button on the Actions tab.
+  workflow_dispatch:
+  # Lets another repository (e.g. projectSince24) ask for an instant refresh.
+  repository_dispatch:
+    types: [projects-updated]
+
+permissions:
+  contents: write # commit refreshed screenshots back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Google Chrome is preinstalled on GitHub's Ubuntu runners.
+      - name: Refresh live project previews
+        id: sync
+        run: npm run sync
+
+      - name: Save refreshed previews to the repo
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/live src/generated
+          git commit -m "Refresh live project previews"
+          git push
+
+      # Scheduled runs only redeploy when a site actually changed.
+      - name: Decide whether to deploy
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ steps.sync.outputs.changed }}" = "true" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.decide.outputs.deploy == 'true'
+        run: npm run build
+      - if: steps.decide.outputs.deploy == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.decide.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
