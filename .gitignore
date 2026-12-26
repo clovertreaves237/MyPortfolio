@@ -4,7 +4,7 @@ dist
 .DS_Store
 
 # Private project notes (not published)
-docs/*.pdf
+docs/
 
 # Private documents (not published)
 *.docx

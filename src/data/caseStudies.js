@@ -300,6 +300,154 @@ export const caseStudies = {
     ],
   },
 
+  aidify: {
+    kicker: 'Accessible e-commerce · Group project',
+    summary:
+      'A two-month team project: an online marketplace where buyers and sellers of all abilities can shop and run a store without barriers. Accessibility and personalisation are the core of the product, not an afterthought.',
+    seoDescription:
+      'Case study: AIDIFY, an accessible e-commerce marketplace with a site-wide accessibility panel, read-aloud, English/French interface and a seller dashboard.',
+    facts: [
+      { label: 'Role', value: 'Team member (group project)' },
+      { label: 'Timeline', value: 'July – September 2025 (2 months)' },
+      { label: 'Status', value: 'Working prototype, front end only' },
+      { label: 'Platform', value: 'Static website, no build step' },
+    ],
+    stats: [
+      { value: '9', label: 'accessibility settings on every page' },
+      { value: '2', label: 'interface languages' },
+      { value: '18', label: 'demo products in 7 categories' },
+      { value: '2', label: 'months, built as a team' },
+    ],
+    sections: [
+      {
+        id: 'problem',
+        heading: 'The problem',
+        paragraphs: [
+          'Most online stores are built for a “default” user with perfect sight, fine motor control, a mouse and the patience for cluttered pages. For people with low vision, colour blindness, dyslexia, motor or vestibular conditions, and for many older users, everyday online shopping is frustrating or impossible.',
+          'Sellers with disabilities face the same barriers when they try to open a store. AIDIFY puts accessibility and personalisation at the centre, for buying and for selling.',
+        ],
+      },
+      {
+        id: 'who',
+        heading: 'Who it is for',
+        cards: [
+          {
+            title: 'Buyers with disabilities',
+            text: 'Large text, high contrast, dark mode, a dyslexia-friendly font, link highlighting, big cursors, reduced motion, read-aloud and keyboard-friendly navigation.',
+          },
+          {
+            title: 'All buyers',
+            text: 'A clean, fast store with search, categories, wishlist, cart, checkout, order history and support chat.',
+          },
+          {
+            title: 'Sellers',
+            text: 'A store set-up wizard and a seller dashboard to create and edit products, track orders, read messages and see simple stats.',
+          },
+          {
+            title: 'Older and non-technical users',
+            text: 'Plain language, big tap targets, predictable navigation and gentle confirmations instead of blocking pop-ups.',
+          },
+        ],
+      },
+      {
+        id: 'accessibility',
+        heading: 'Accessibility on every page',
+        paragraphs: [
+          'The same accessibility panel appears on every page. Each setting applies across the whole site and is remembered between visits.',
+        ],
+        table: {
+          columns: ['Need', 'What the panel offers'],
+          rows: [
+            [
+              'Reading',
+              'Four text sizes, a dyslexia-friendly font, and read-aloud for the main content, the whole page or a selection',
+            ],
+            ['Seeing', 'High contrast, dark mode and link highlighting'],
+            [
+              'Moving',
+              'Large cursors, a 1 to 4 column layout and reduced motion, which also follows the system setting',
+            ],
+            [
+              'Navigating',
+              'Skip link, visible keyboard focus, labels for screen readers, spoken notifications and Escape to close dialogs',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'features',
+        heading: 'What the marketplace does',
+        table: {
+          columns: ['Area', 'Features'],
+          rows: [
+            [
+              'Shopping',
+              'Personalised home page (featured, new and recommended), ranked search, categories with filter chips, product details, likes and wishlist',
+            ],
+            [
+              'Buying',
+              'Cart with quantity controls, checkout that records the order, and a profile with orders, wishlist and preferences',
+            ],
+            [
+              'Selling',
+              'Store set-up wizard and a seller dashboard to publish products, view orders and messages, and see charts',
+            ],
+            ['Support', 'Contact page and a support chat'],
+            ['Language', 'The whole interface in English or French'],
+          ],
+        },
+        note: {
+          title: 'Sellers go live instantly',
+          text: 'Products a seller publishes appear on the shopping pages straight away, so the whole buy-and-sell loop can be tried end to end.',
+        },
+      },
+      {
+        id: 'how-it-works',
+        heading: 'How it works',
+        steps: [
+          {
+            title: 'Plain web code',
+            text: 'HTML, CSS and JavaScript with no framework and no build step.',
+          },
+          {
+            title: 'Shared building blocks',
+            text: 'Navbar, footer, theme, cart, notifications and the accessibility manager are shared by every page.',
+          },
+          {
+            title: 'Data in the browser',
+            text: 'Products, cart, wishlist, orders, messages, profile and settings are stored in the browser, so the whole marketplace runs from static files.',
+          },
+          {
+            title: 'Ready to try',
+            text: 'A demo catalogue is added on the first visit so the store is never empty, without ever overwriting sellers’ own products.',
+          },
+        ],
+      },
+      {
+        id: 'limits',
+        heading: 'Prototype limits',
+        paragraphs: ['AIDIFY is a working prototype, not a production store, and it says so.'],
+        list: [
+          'No backend yet: data lives only in the current browser',
+          'No real payments: checkout records the order locally',
+          'No real accounts: the profile is a local guest profile',
+          'Newsletter and pre-signup forms simulate a network call',
+        ],
+      },
+      {
+        id: 'next',
+        heading: 'What could come next',
+        list: [
+          'A backend and database for products, users and orders, with sign-in',
+          'A real payment provider, starting in test mode',
+          'Product images in cloud storage',
+          'Automated accessibility and end-to-end tests',
+          'More languages, currency conversion and regional shipping',
+        ],
+      },
+    ],
+  },
+
   weavonix: {
     kicker: 'Online store concept · Website',
     summary:

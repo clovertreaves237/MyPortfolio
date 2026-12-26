@@ -1,0 +1,6 @@
+# Netlify redirects.
+#
+# Safety net: the CV PDF is generated during the build. If that step was ever
+# skipped, send visitors to the CV page instead of a broken download.
+# (Netlify only applies a rule like this when the file itself doesn't exist.)
+/Clovert-Reaves-CV.pdf  /cv/  302

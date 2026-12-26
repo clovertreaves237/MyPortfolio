@@ -8,6 +8,9 @@ import { skills } from '../data/skills'
 import { cvDownload, formatDate } from '../lib/routes'
 import { cn } from '../lib/cn'
 
+// A CV should be brief: show only the first sentence of each project description.
+const firstSentence = (text) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text
+
 const hostPath = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 function Heading({ children }) {
@@ -149,10 +152,11 @@ export default function CvPage() {
                         {p.title} <span className="font-normal text-zinc-500">· {p.role}</span>
                       </p>
                       <p className="text-[11px] text-zinc-500">
-                        Since {formatDate(p.started, { month: 'short', year: 'numeric' })}
+                        {p.period ??
+                          `Since ${formatDate(p.started, { month: 'short', year: 'numeric' })}`}
                       </p>
                     </div>
-                    <p className="mt-0.5 text-pretty">{p.description}</p>
+                    <p className="mt-0.5 text-pretty">{firstSentence(p.description)}</p>
                     <p className="mt-0.5 text-[11px] text-zinc-500">
                       {p.tags.join(' · ')} ·{' '}
                       <a href={p.link} className="text-[#2b3f99]">

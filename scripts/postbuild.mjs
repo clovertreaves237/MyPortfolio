@@ -8,11 +8,13 @@
 // If Chrome isn't available, steps 1–3 are skipped and the site still works.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
-import { chromium } from 'playwright-core'
+
+import { siteUrl } from '../site.config.mjs'
+import { launchBrowser } from './launch-browser.mjs'
 import { caseStudies } from '../src/data/caseStudies.js'
 import { projects } from '../src/data/projects.js'
 
-const SITE = 'https://clovertreaves237.github.io/MyPortfolio/'
+const SITE = siteUrl // e.g. https://your-site.netlify.app/
 const CV_FILE = 'Clovert-Reaves-CV.pdf'
 const template = await readFile('dist/index.html', 'utf8')
 
@@ -248,7 +250,7 @@ try {
     logLevel: 'silent',
   })
   const base = server.resolvedUrls.local[0] // e.g. http://localhost:4399/MyPortfolio/
-  browser = await chromium.launch({ channel: 'chrome', headless: true })
+  browser = await launchBrowser()
 
   for (const page of pages) {
     const ctx = await browser.newContext({
@@ -317,6 +319,8 @@ function build(page) {
   html = html
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
+    // The "url" in the structured data (JSON-LD) always points at the home page.
+    .replace(/("url":\s*")[^"]*(")/, `$1${SITE}$2`)
   if (ogMade) {
     const image = `${SITE}og/${page.og}.png`
     const imageTags = [

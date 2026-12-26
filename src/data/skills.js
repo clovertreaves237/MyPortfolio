@@ -5,10 +5,10 @@ export const skills = [
   {
     group: 'Frontend foundations',
     items: [
-      { name: 'HTML5', evidence: ['Taxica', 'Weavonix', 'Dev Radar'] },
-      { name: 'CSS3 · responsive design', evidence: ['Taxica', 'Weavonix', 'Dev Radar'] },
-      { name: 'JavaScript', evidence: ['Taxica', 'Weavonix', 'Dev Radar'] },
-      { name: 'Accessibility', evidence: ['Dev Radar', 'Weavonix', 'Taxica'] },
+      { name: 'HTML5', evidence: ['AIDIFY', 'Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'CSS3 · responsive design', evidence: ['AIDIFY', 'Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'JavaScript', evidence: ['AIDIFY', 'Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'Accessibility', evidence: ['AIDIFY', 'Dev Radar', 'Weavonix', 'Taxica'] },
     ],
   },
   {
@@ -26,7 +26,8 @@ export const skills = [
     items: [
       { name: 'Maps · Leaflet + OpenStreetMap', evidence: ['Taxica', 'Weavonix'] },
       { name: 'Offline apps · PWA', evidence: ['Dev Radar'] },
-      { name: 'Browser storage', evidence: ['Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'Browser storage', evidence: ['AIDIFY', 'Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'Multilingual UI · English/French', evidence: ['AIDIFY'] },
       { name: 'On-device ML · MediaPipe', evidence: ['Dev Radar'] },
     ],
   },
@@ -35,14 +36,15 @@ export const skills = [
     items: [
       { name: 'Automated tests', evidence: ['Dev Radar'] },
       { name: 'UI audits · WCAG 2.2 AA', evidence: ['Dev Radar'] },
-      { name: 'Git & GitHub', evidence: ['Taxica', 'Weavonix', 'Dev Radar'] },
-      { name: 'Netlify', evidence: ['Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'Git & GitHub', evidence: ['AIDIFY', 'Taxica', 'Weavonix', 'Dev Radar'] },
+      { name: 'Netlify', evidence: ['AIDIFY', 'Taxica', 'Weavonix', 'Dev Radar'] },
     ],
   },
   {
     group: 'Ways of working',
     items: [
       { name: 'Scrum' },
+      { name: 'Team projects', evidence: ['AIDIFY'] },
       { name: 'Two-week build cycles', evidence: ['Dev Radar'] },
       { name: 'AI-assisted development', evidence: ['Dev Radar'] },
       { name: 'Technical writing & video', evidence: ['Dev Radar'] },

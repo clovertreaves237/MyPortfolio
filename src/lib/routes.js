@@ -1,7 +1,7 @@
 // Tiny router: home, one page per case study, and the CV page.
 // Every page is a real HTML file after `npm run build` (see scripts/postbuild.mjs),
 // so links are plain <a href> and work on GitHub Pages without tricks.
-export const BASE = import.meta.env.BASE_URL // '/MyPortfolio/'
+export const BASE = import.meta.env.BASE_URL // '/' on Netlify, '/MyPortfolio/' on GitHub Pages
 
 export const homeAnchor = (id) => `${BASE}#${id}`
 export const caseStudyPath = (slug) => `${BASE}work/${slug}/`

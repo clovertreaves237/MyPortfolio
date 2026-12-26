@@ -23,6 +23,16 @@ export const journey = [
     summary: 'Took part in an eight-hour hackathon.',
   },
   {
+    date: '2025-07-02',
+    label: 'July – September 2025',
+    kind: 'project',
+    title: 'Built AIDIFY with a team',
+    role: 'Team member · group project',
+    summary:
+      'A two-month group project: an accessible marketplace where buyers and sellers of all abilities can shop and sell, with an accessibility panel on every page and an English/French interface.',
+    slug: 'aidify',
+  },
+  {
     date: '2025-07-01',
     label: '1 July – 1 September 2025',
     kind: 'internship',

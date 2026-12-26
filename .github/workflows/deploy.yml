@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Refresh previews and deploy to GitHub Pages
 
 on:
   push:
@@ -58,8 +58,12 @@ jobs:
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # GitHub Pages serves the site under /MyPortfolio/ (Netlify serves it at "/").
       - if: steps.decide.outputs.deploy == 'true'
         run: npm run build
+        env:
+          BASE_PATH: /MyPortfolio/
+          SITE_URL: https://clovertreaves237.github.io
       - if: steps.decide.outputs.deploy == 'true'
         uses: actions/configure-pages@v5
       - if: steps.decide.outputs.deploy == 'true'

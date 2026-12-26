@@ -12,9 +12,10 @@
 // Usage: npm run sync          (needs Google Chrome installed)
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { appendFileSync } from 'node:fs'
-import { chromium } from 'playwright-core'
 import sharp from 'sharp'
+
 import { projects } from '../src/data/projects.js'
+import { launchBrowser } from './launch-browser.mjs'
 
 const SHOT_DIR = 'src/assets/live'
 const DATA_FILE = 'src/generated/live-projects.json'
@@ -44,7 +45,7 @@ function difference(a, b) {
 await mkdir(SHOT_DIR, { recursive: true })
 await mkdir('src/generated', { recursive: true })
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true })
+const browser = await launchBrowser()
 
 for (const project of projects) {
   if (!project.link) continue

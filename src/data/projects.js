@@ -23,6 +23,17 @@ export const projects = [
     link: 'https://devrader.netlify.app/',
   },
   {
+    slug: 'aidify',
+    title: 'AIDIFY',
+    description:
+      'An accessible marketplace where buyers and sellers of all abilities can shop and run a store without barriers. An accessibility panel on every page adapts text size, contrast, fonts, motion and layout, and can read pages aloud.',
+    role: 'Team member · group project',
+    started: '2025-07-01',
+    period: 'Jul – Sep 2025',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Accessibility', 'English / French'],
+    link: 'https://aidifyshop.netlify.app/',
+  },
+  {
     slug: 'taxica',
     title: 'Taxica',
     description:

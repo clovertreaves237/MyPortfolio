@@ -3,7 +3,7 @@
 export const cv = {
   headline: 'Frontend Engineer',
   summary:
-    'Frontend engineer who designs, builds and runs independent web products: an online store, a cab booking website and a learning platform, all live. Studying for a B.Tech in Software Engineering (LMUI, expected 2027). Works fundamentals-first, uses AI as a collaborator and checks every result before it ships.',
+    'Frontend engineer who designs, builds and runs web products: an online store, a cab booking website, an accessible marketplace built in a team, and a learning platform, all live. Studying for a B.Tech in Software Engineering (LMUI, expected 2027). Works fundamentals-first, uses AI as a collaborator and checks every result before it ships.',
 
   experience: [
     {

@@ -2,7 +2,7 @@
 
 This repo is about me walking my way into the tech ecosystem with a bigger dream.
 
-Live site: https://clovertreaves237.github.io/MyPortfolio/
+Live site: on Netlify (see "Deploy to Netlify" below). Mirror: https://clovertreaves237.github.io/MyPortfolio/
 
 Built with React, Vite, Tailwind CSS v4, Motion and Lucide.
 
@@ -79,7 +79,22 @@ npm run format:check  # check without changing anything
 Long Tailwind class lists are written with the small `cn()` helper (`src/lib/cn.js`), one group per line:
 layout, then box (size, spacing, border), then text, then colour, then states (hover, focus, motion).
 
-## Deploy to GitHub Pages
+## Deploy to Netlify (main host)
+
+Everything Netlify needs is in `netlify.toml`, so the dashboard settings can stay empty.
+
+1. Sign in at [app.netlify.com](https://app.netlify.com) and choose **Add new site → Import an existing project**.
+2. Pick **GitHub** and select the `MyPortfolio` repository.
+3. Leave **Build command** and **Publish directory** as Netlify fills them in from `netlify.toml`
+   (`npx playwright-core install chromium && npm run build`, publish `dist`). Click **Deploy**.
+4. Optional: **Site configuration → Change site name** (for example `clovert-reaves`), or add a custom domain
+   under **Domain management**. If you use a custom domain, add an environment variable
+   `SITE_URL` with that address (for example `https://clovert.dev`) so links and previews use it.
+
+Every push to `main` redeploys automatically, including the screenshot refreshes that GitHub Actions commits.
+The first build takes a few minutes longer while Netlify downloads Chromium; after that it's cached.
+
+## Deploy to GitHub Pages (optional mirror)
 
 The site deploys itself whenever you push to `main`.
 
