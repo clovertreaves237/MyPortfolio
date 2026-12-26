@@ -1,5 +1,5 @@
-// Skill groups. `evidence` lists the projects where each skill is used,
-// taken from the "About" documents, so every skill points to real work.
+// Skill groups. `evidence` lists where each skill is used (projects and roles
+// from your documents and CV), so every skill points to real work.
 // Leave `evidence` empty (or out) for skills without a project yet.
 export const skills = [
   {
@@ -46,6 +46,7 @@ export const skills = [
       { name: 'Two-week build cycles', evidence: ['Dev Radar'] },
       { name: 'AI-assisted development', evidence: ['Dev Radar'] },
       { name: 'Technical writing & video', evidence: ['Dev Radar'] },
+      { name: 'Peer mentoring & debugging', evidence: ['Academic Tech Cycle'] },
     ],
   },
 ]

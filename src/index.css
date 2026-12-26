@@ -153,3 +153,27 @@
     transparent 65%
   );
 }
+
+/* ---------- Pre-rendered pages ----------
+   The built HTML already contains the page content (for search engines and
+   link previews). It stays hidden for a moment until the app takes over,
+   so visitors don't see a flash. Without JavaScript, <noscript> shows it. */
+#root[data-prerendered] {
+  visibility: hidden;
+}
+
+/* ---------- Printing (the CV page) ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 11mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #18181b !important;
+  }
+  body::after {
+    display: none;
+  }
+}

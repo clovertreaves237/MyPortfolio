@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
-import { ArrowDown, ArrowRight, Mail } from 'lucide-react'
+import { ArrowDown, ArrowRight, Download } from 'lucide-react'
 import { profile } from '../data/profile'
 import { projects } from '../data/projects'
+import { cvDownload } from '../lib/routes'
 import BrandIcon from './BrandIcons'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -37,7 +38,7 @@ function Rings() {
 }
 
 export default function Hero() {
-  const { name, title, tagline, intro, photo, socials } = profile
+  const { name, title, tagline, intro, photo, socials, availability } = profile
 
   return (
     <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 md:pt-32">
@@ -49,13 +50,17 @@ export default function Hero() {
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1.25fr_1fr] md:gap-12">
         <div className="order-2 md:order-1">
-          <motion.p
+          <motion.a
             {...fadeUp(0)}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1 text-sm text-muted backdrop-blur"
+            href="#contact"
+            className="group mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 py-1 pr-3 pl-2.5 text-sm text-fg backdrop-blur transition-colors hover:border-emerald-500/60"
           >
-            <span className="size-2 rounded-full bg-cyan" aria-hidden="true" />
-            {title}
-          </motion.p>
+            <span className="relative flex size-2" aria-hidden="true">
+              <span className="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
+            {availability}
+          </motion.a>
 
           <motion.h1 {...fadeUp(0.08)} id="hero-title" className="text-[clamp(3.25rem,10vw,7rem)] leading-[0.92] font-bold">
             {name.split(' ').map((word) => (
@@ -65,7 +70,11 @@ export default function Hero() {
             ))}
           </motion.h1>
 
-          <motion.p {...fadeUp(0.16)} className="mt-8 font-display text-xl font-medium tracking-tight text-balance sm:text-2xl">
+          <motion.p {...fadeUp(0.14)} className="mt-6 font-display text-xl font-medium tracking-tight text-muted sm:text-2xl">
+            {title}
+          </motion.p>
+
+          <motion.p {...fadeUp(0.18)} className="mt-3 max-w-xl text-lg text-pretty">
             {tagline.map((part, i) => (
               <span key={part} className={i === 0 ? 'text-fg' : i === 1 ? 'text-accent-text' : 'text-cyan'}>
                 {part}{' '}
@@ -73,11 +82,11 @@ export default function Hero() {
             ))}
           </motion.p>
 
-          <motion.p {...fadeUp(0.2)} className="mt-4 max-w-xl text-lg text-pretty text-muted">
+          <motion.p {...fadeUp(0.22)} className="mt-4 max-w-xl text-pretty text-muted">
             {intro}
           </motion.p>
 
-          <motion.div {...fadeUp(0.26)} className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <motion.div {...fadeUp(0.26)} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#projects"
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-strong px-6 py-3.5 font-medium text-white shadow-lg shadow-accent/25 transition-all hover:shadow-xl hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5"
@@ -86,11 +95,12 @@ export default function Hero() {
               <ArrowDown className="size-4 transition-transform motion-safe:group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
             <a
-              href="#contact"
+              href={cvDownload}
+              download={cvDownload.endsWith('.pdf') ? 'Clovert-Reaves-CV.pdf' : undefined}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/50 px-6 py-3.5 font-medium backdrop-blur transition-all hover:border-accent/60 motion-safe:hover:-translate-y-0.5"
             >
-              <Mail className="size-4" aria-hidden="true" />
-              Contact me
+              <Download className="size-4" aria-hidden="true" />
+              Download CV
             </a>
           </motion.div>
 

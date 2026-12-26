@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Download, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '../data/profile'
 import { useTheme } from '../hooks/useTheme'
-import { homeAnchor } from '../lib/routes'
+import { cvDownload, homeAnchor } from '../lib/routes'
 
 const links = [
   { id: 'about', label: 'About' },
@@ -42,7 +42,7 @@ export default function Navbar() {
   const isDark = theme === 'dark'
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 print:hidden">
       <nav
         aria-label="Main"
         className={`mx-auto max-w-6xl rounded-2xl border transition-all duration-300 ${
@@ -71,6 +71,15 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
+
+            <a
+              href={cvDownload}
+              download={cvDownload.endsWith('.pdf') ? 'Clovert-Reaves-CV.pdf' : undefined}
+              className="mx-1 hidden items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:border-accent/60 hover:text-accent-text md:inline-flex"
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              CV
+            </a>
 
             <button
               type="button"
@@ -117,6 +126,17 @@ export default function Navbar() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={cvDownload}
+                    download={cvDownload.endsWith('.pdf') ? 'Clovert-Reaves-CV.pdf' : undefined}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2 rounded-lg px-3 py-3 text-base font-medium text-accent-text transition-colors hover:bg-surface-2"
+                  >
+                    <Download className="size-4" aria-hidden="true" />
+                    Download CV
+                  </a>
+                </li>
               </ul>
             </motion.div>
           )}

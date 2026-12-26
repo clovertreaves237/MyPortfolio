@@ -22,6 +22,18 @@ export default function About() {
                 <dt className="text-muted">Focus</dt>
                 <dd className="mt-1 font-medium">Frontend engineering</dd>
               </div>
+              <div>
+                <dt className="text-muted">Studying</dt>
+                <dd className="mt-1 font-medium">B.Tech Software Engineering, LMUI (2027)</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Based in</dt>
+                <dd className="mt-1 font-medium">{profile.location}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Languages</dt>
+                <dd className="mt-1 font-medium">{profile.languages.join(', ')}</dd>
+              </div>
             </dl>
           </Reveal>
           <div className="max-w-3xl space-y-6">

@@ -1,12 +1,12 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowRight, ArrowUp } from 'lucide-react'
 import { profile } from '../data/profile'
 import { projects } from '../data/projects'
-import { caseStudyPath, homeAnchor } from '../lib/routes'
+import { caseStudyPath, cvPagePath, homeAnchor } from '../lib/routes'
 import BrandIcon from './BrandIcons'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border print:hidden">
       <div className="mx-auto max-w-6xl px-6 pt-16 pb-10">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
@@ -15,6 +15,11 @@ export default function Footer() {
               <span className="text-accent">.</span>
             </p>
             <p className="mt-3 max-w-sm text-muted">{profile.title}</p>
+            <p className="mt-1 text-sm text-muted">{profile.availability}</p>
+            <a href={cvPagePath} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent-text">
+              View my CV
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
           </div>
 
           <nav aria-label="Case studies">

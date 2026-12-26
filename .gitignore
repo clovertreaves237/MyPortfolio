@@ -5,3 +5,6 @@ dist
 
 # Private project notes (not published)
 docs/*.pdf
+
+# Private documents (not published)
+*.docx

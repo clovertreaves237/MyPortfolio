@@ -55,6 +55,18 @@ To add a project, add an entry with a new `slug` and `link`, then run `npm run s
       -d '{"event_type":"projects-updated"}'
 ```
 
+### CV
+
+`npm run build` creates `Clovert-Reaves-CV.pdf` from your data files (`profile.js`, `projects.js`, `skills.js`, `education.js`, `cv.js`), so the CV updates whenever the site does. It's also viewable at `/cv/`. Your original Word CV stays private (`*.docx` is ignored by git).
+
+### Contact form
+
+Messages are delivered to your email by [FormSubmit](https://formsubmit.co), with no account needed. **The first message sent through the form triggers an "Activate Form" email to choeclovert39@gmail.com: open it and click the link once.** Until then, the form shows a friendly error and points visitors to email or WhatsApp.
+
+### Search engines and link previews
+
+After the Vite build, `scripts/postbuild.mjs` renders every page in Chrome and saves the finished HTML, prints the CV to PDF, and draws a preview image for each page (`og/*.png`) for LinkedIn, WhatsApp and X. If Chrome is missing it skips these steps and the site still works.
+
 ## Deploy to GitHub Pages
 
 The site deploys itself whenever you push to `main`.

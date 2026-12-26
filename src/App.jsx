@@ -6,15 +6,17 @@ import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Journey from './components/Journey'
+import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import CaseStudy from './pages/CaseStudy'
+import CvPage from './pages/CvPage'
 import NotFound from './pages/NotFound'
 import { currentRoute } from './lib/routes'
 
 function BackgroundGlow() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden">
       <div
         className="absolute -top-[20%] -left-[10%] size-[60vmax] rounded-full bg-accent blur-[120px] motion-safe:animate-drift"
         style={{ opacity: 'var(--glow-opacity)' }}
@@ -42,6 +44,7 @@ function Home() {
       <Skills />
       <Projects />
       <Journey />
+      <Education />
       <Contact />
     </>
   )
@@ -50,12 +53,17 @@ function Home() {
 export default function App() {
   const route = currentRoute()
 
+  // The app has replaced the pre-rendered HTML: show it.
+  useEffect(() => {
+    document.getElementById('root')?.removeAttribute('data-prerendered')
+  }, [])
+
   return (
     // reducedMotion="user": respects the visitor's "reduce motion" system setting.
     <MotionConfig reducedMotion="user">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white print:hidden"
       >
         Skip to content
       </a>
@@ -64,6 +72,7 @@ export default function App() {
       <main id="main" tabIndex={-1} className="outline-none">
         {route.page === 'home' && <Home />}
         {route.page === 'case' && <CaseStudy slug={route.slug} />}
+        {route.page === 'cv' && <CvPage />}
         {route.page === 'notfound' && <NotFound />}
       </main>
       <Footer />

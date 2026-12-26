@@ -1,8 +1,14 @@
 import { motion } from 'motion/react'
+import { isPrerendering } from '../lib/routes'
 
 // Fades its children up gently the first time they scroll into view.
 // With "reduce motion" turned on, MotionConfig in App.jsx removes the movement.
+// While pages are pre-rendered to static HTML, content is shown fully visible.
 export default function Reveal({ children, delay = 0, as = 'div', className = '' }) {
+  if (isPrerendering) {
+    const Tag = as
+    return <Tag className={className}>{children}</Tag>
+  }
   const Component = motion[as]
   return (
     <Component
