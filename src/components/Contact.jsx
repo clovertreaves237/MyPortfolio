@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, Loader2, Mail, MessageCircle, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Loader2, Mail, MessageCircle, Send } from 'lucide-react'
 import { profile } from '../data/profile'
 import BrandIcon from './BrandIcons'
 import Reveal from './Reveal'
@@ -12,8 +12,20 @@ const WHATSAPP_LINK = `https://wa.me/${profile.whatsapp.number}?text=${encodeURI
 const fieldClass =
   'mt-2 block w-full rounded-xl border border-border bg-bg/60 px-4 py-3 text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30'
 
+// Turns FormSubmit's reply into a message a visitor can act on.
+function explain(serverMessage = '') {
+  if (/activat/i.test(serverMessage)) {
+    return 'The form is being set up and can’t deliver messages yet. Please email me or use WhatsApp for now.'
+  }
+  if (/web server|html file/i.test(serverMessage)) {
+    return 'The form only works on the published website. Please email me or use WhatsApp.'
+  }
+  return 'Sorry, that didn’t go through. Please email me or use WhatsApp instead.'
+}
+
 function ContactForm() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [error, setError] = useState('')
 
   async function onSubmit(e) {
     e.preventDefault()
@@ -21,6 +33,7 @@ function ContactForm() {
     const data = Object.fromEntries(new FormData(form))
     if (data._honey) return // a bot filled the hidden field
     setStatus('sending')
+    setError('')
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
@@ -35,10 +48,13 @@ function ContactForm() {
         }),
       })
       const json = await res.json().catch(() => ({}))
-      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'Failed')
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || `HTTP ${res.status}`)
       form.reset()
       setStatus('sent')
-    } catch {
+    } catch (err) {
+      // The exact reason is kept in the browser console for debugging.
+      console.warn('Contact form not delivered:', err.message)
+      setError(explain(err.message))
       setStatus('error')
     }
   }
@@ -75,18 +91,32 @@ function ContactForm() {
       {/* Hidden from people; bots tend to fill it in. */}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-strong px-6 py-3.5 font-medium text-white shadow-lg shadow-accent/25 transition-all hover:shadow-xl hover:shadow-accent/35 disabled:opacity-70 motion-safe:hover:-translate-y-0.5"
-        >
-          {status === 'sending' ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
-          {status === 'sending' ? 'Sending…' : 'Send message'}
-        </button>
-        <p role="status" aria-live="polite" className="text-sm text-red-500 dark:text-red-400">
-          {status === 'error' && 'Sorry, that didn’t go through. Please email me or use WhatsApp instead.'}
-        </p>
+      <button
+        type="submit"
+        disabled={status === 'sending'}
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent-strong px-6 py-3.5 font-medium whitespace-nowrap text-white shadow-lg shadow-accent/25 transition-all hover:shadow-xl hover:shadow-accent/35 disabled:opacity-70 motion-safe:hover:-translate-y-0.5"
+      >
+        {status === 'sending' ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
+        {status === 'sending' ? 'Sending…' : 'Send message'}
+      </button>
+
+      <div role="status" aria-live="polite">
+        {status === 'error' && (
+          <div className="flex gap-3 rounded-xl border border-red-500/30 bg-red-500/5 p-4 text-sm">
+            <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-500 dark:text-red-400" aria-hidden="true" />
+            <p>
+              {error}{' '}
+              <a href={`mailto:${profile.email}`} className="font-medium text-accent-text underline underline-offset-2">
+                Email
+              </a>
+              {' · '}
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-medium text-accent-text underline underline-offset-2">
+                WhatsApp
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
+        )}
       </div>
     </form>
   )
