@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import MarqueeBand from './components/MarqueeBand'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
@@ -40,6 +41,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <MarqueeBand />
       <About />
       <Skills />
       <Projects />

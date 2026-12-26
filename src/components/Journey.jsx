@@ -1,22 +1,41 @@
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import { journey } from '../data/journey'
-import { caseStudyPath, formatDate } from '../lib/routes'
+import { caseStudyPath, formatDate, isPrerendering } from '../lib/routes'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
 const KIND_LABEL = { project: 'Project', internship: 'Internship', community: 'Community', event: 'Event' }
 
+// The timeline line fills with colour as you scroll down it.
+function ProgressLine({ target }) {
+  const { scrollYProgress } = useScroll({ target, offset: ['start 0.75', 'end 0.6'] })
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
+  return (
+    <>
+      <div aria-hidden="true" className="absolute top-2 bottom-2 left-[5px] w-px bg-border" />
+      <motion.div
+        aria-hidden="true"
+        style={isPrerendering ? undefined : { scaleY }}
+        className="absolute top-2 bottom-2 left-[5px] w-px origin-top bg-linear-to-b from-accent to-cyan"
+      />
+    </>
+  )
+}
+
 export default function Journey() {
+  const listRef = useRef(null)
   return (
     <section id="journey" aria-labelledby="journey-title" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading id="journey-title" index="04" eyebrow="Journey" title="Building my own work">
+        <SectionHeading id="journey-title" eyebrow="Journey" title="Building my own work">
           I work independently: the projects I start and run are my job. Along the way I&apos;ve added an internship, a hackathon and
           peer mentoring.
         </SectionHeading>
 
-        <div className="relative max-w-3xl">
-          <div aria-hidden="true" className="absolute top-2 bottom-2 left-[5px] w-px bg-linear-to-b from-accent via-border to-transparent" />
+        <div ref={listRef} className="relative max-w-3xl">
+          <ProgressLine target={listRef} />
           <ol>
             {journey.map((item, i) => (
               <Reveal as="li" key={`${item.date}-${item.title}`} delay={(i % 3) * 0.06} className="relative pb-12 pl-10 last:pb-0 sm:pl-12">

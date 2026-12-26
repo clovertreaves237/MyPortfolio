@@ -64,9 +64,17 @@ export default function Navbar() {
                 <li key={link.id}>
                   <a
                     href={homeAnchor(link.id)}
-                    className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+                    className="group/link block rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
                   >
-                    {link.label}
+                    {/* On hover the label rolls up and a copy rolls in from below. */}
+                    <span className="relative block h-[1.25rem] overflow-hidden leading-5">
+                      <span className="block transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover/link:-translate-y-full">
+                        {link.label}
+                      </span>
+                      <span aria-hidden="true" className="absolute inset-x-0 top-full block transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover/link:-translate-y-full">
+                        {link.label}
+                      </span>
+                    </span>
                   </a>
                 </li>
               ))}

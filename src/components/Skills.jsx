@@ -14,7 +14,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading id="skills-title" index="02" eyebrow="Skills" title="What I work with">
+        <SectionHeading id="skills-title" eyebrow="Skills" title="What I work with">
           Each skill is listed with the projects where I&apos;ve used it.
         </SectionHeading>
 

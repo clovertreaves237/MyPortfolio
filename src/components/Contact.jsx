@@ -134,8 +134,9 @@ export default function Contact() {
             />
             <div className="relative grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
               <div>
-                <p className="mb-4 font-display text-sm font-medium tracking-[0.2em] text-accent-text uppercase">
-                  <span className="text-muted">06</span> · Contact
+                <p className="mb-5 flex items-center gap-3 font-display text-sm font-medium tracking-[0.2em] text-accent-text uppercase">
+                  <span aria-hidden="true" className="h-px w-8 bg-current opacity-60" />
+                  Contact
                 </p>
                 <h2 id="contact-title" className="text-4xl font-semibold text-balance sm:text-5xl">
                   Let&apos;s build something.

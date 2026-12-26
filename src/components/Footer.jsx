@@ -66,6 +66,13 @@ export default function Footer() {
           </a>
         </div>
       </div>
+
+      {/* Giant wordmark, cropped at the bottom edge */}
+      <div aria-hidden="true" className="relative overflow-hidden">
+        <p className="-mb-[0.22em] text-center font-display text-[14.6vw] leading-[0.8] font-bold tracking-[-0.05em] whitespace-nowrap select-none">
+          <span className="bg-linear-to-b from-fg/90 via-fg/25 to-transparent bg-clip-text text-transparent">{profile.name}</span>
+        </p>
+      </div>
     </footer>
   )
 }

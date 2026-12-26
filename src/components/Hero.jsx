@@ -4,6 +4,7 @@ import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { cvDownload } from '../lib/routes'
 import BrandIcon from './BrandIcons'
+import Magnetic from './fx/Magnetic'
 
 const ease = [0.22, 1, 0.36, 1]
 const fadeUp = (delay) => ({
@@ -62,13 +63,26 @@ export default function Hero() {
             {availability}
           </motion.a>
 
-          <motion.h1 {...fadeUp(0.08)} id="hero-title" className="text-[clamp(3.25rem,10vw,7rem)] leading-[0.92] font-bold">
-            {name.split(' ').map((word) => (
-              <span key={word} className="block">
-                {word}
-              </span>
-            ))}
-          </motion.h1>
+          <h1 id="hero-title" className="text-[clamp(3.5rem,11vw,8rem)] leading-[0.9] font-bold tracking-[-0.035em]">
+            <span className="sr-only">{name}</span>
+            <span aria-hidden="true">
+              {name.split(' ').map((word, wi) => (
+                <span key={word} className="block overflow-hidden pb-[0.06em]">
+                  {[...word].map((ch, ci) => (
+                    <motion.span
+                      key={ci}
+                      className={`inline-block ${wi === 1 ? 'text-transparent [-webkit-text-stroke:1.5px_var(--fg)] sm:[-webkit-text-stroke:2px_var(--fg)]' : ''}`}
+                      initial={{ y: '110%' }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.9, delay: 0.12 + wi * 0.14 + ci * 0.035, ease }}
+                    >
+                      {ch}
+                    </motion.span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          </h1>
 
           <motion.p {...fadeUp(0.14)} className="mt-6 font-display text-xl font-medium tracking-tight text-muted sm:text-2xl">
             {title}
@@ -87,21 +101,25 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...fadeUp(0.26)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#projects"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-strong px-6 py-3.5 font-medium text-white shadow-lg shadow-accent/25 transition-all hover:shadow-xl hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5"
-            >
-              View my work
-              <ArrowDown className="size-4 transition-transform motion-safe:group-hover:translate-y-0.5" aria-hidden="true" />
-            </a>
-            <a
-              href={cvDownload}
-              download={cvDownload.endsWith('.pdf') ? 'Clovert-Reaves-CV.pdf' : undefined}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/50 px-6 py-3.5 font-medium backdrop-blur transition-all hover:border-accent/60 motion-safe:hover:-translate-y-0.5"
-            >
-              <Download className="size-4" aria-hidden="true" />
-              Download CV
-            </a>
+            <Magnetic className="w-full sm:w-auto">
+              <a
+                href="#projects"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-strong px-7 py-4 font-medium text-white shadow-lg shadow-accent/25 transition-shadow hover:shadow-xl hover:shadow-accent/40"
+              >
+                View my work
+                <ArrowDown className="size-4 transition-transform motion-safe:group-hover:translate-y-0.5" aria-hidden="true" />
+              </a>
+            </Magnetic>
+            <Magnetic className="w-full sm:w-auto">
+              <a
+                href={cvDownload}
+                download={cvDownload.endsWith('.pdf') ? 'Clovert-Reaves-CV.pdf' : undefined}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/50 px-7 py-4 font-medium backdrop-blur transition-colors hover:border-accent/60"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Download CV
+              </a>
+            </Magnetic>
           </motion.div>
 
           <motion.ul {...fadeUp(0.32)} className="mt-8 flex items-center gap-2" aria-label="Social profiles">
@@ -156,6 +174,16 @@ export default function Hero() {
           </a>
         </motion.div>
       </div>
+      <a
+        href="#about"
+        aria-label="Scroll to About"
+        className="group absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-xs tracking-[0.25em] text-muted uppercase transition-colors hover:text-fg md:flex"
+      >
+        Scroll
+        <span className="relative block h-12 w-px overflow-hidden bg-border">
+          <span className="absolute inset-x-0 top-0 h-1/2 bg-accent motion-safe:animate-[scroll-cue_1.8s_ease-in-out_infinite]" />
+        </span>
+      </a>
     </section>
   )
 }

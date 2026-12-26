@@ -7,7 +7,7 @@ export default function Education() {
   return (
     <section id="education" aria-labelledby="education-title" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading id="education-title" index="05" eyebrow="Education" title="Education & training" />
+        <SectionHeading id="education-title" eyebrow="Education" title="Education & training" />
 
         <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
           <Reveal className="h-full">

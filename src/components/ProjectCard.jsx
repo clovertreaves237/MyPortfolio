@@ -13,7 +13,7 @@ function trackPointer(e) {
 // variant: 'featured' (full-width tile) | 'wide' (full-width, smaller) | 'default'
 // The whole card opens the live site in a new tab (a "stretched" link).
 // The case study button sits above it, so both can be clicked.
-export default function ProjectCard({ project, variant = 'default' }) {
+export default function ProjectCard({ project, variant = 'default', reverse = false }) {
   const { slug, title, description, role, tags, link } = project
   const featured = variant === 'featured'
   const wide = variant === 'wide' || featured
@@ -23,15 +23,15 @@ export default function ProjectCard({ project, variant = 'default' }) {
   return (
     <article
       onPointerMove={trackPointer}
-      className={`group relative isolate flex w-full flex-col overflow-hidden rounded-3xl border border-border bg-surface/70 backdrop-blur transition-all duration-300 focus-within:border-accent/60 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10 motion-safe:hover:-translate-y-1.5 ${
-        wide ? 'lg:flex-row' : ''
+      className={`group relative isolate flex w-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl shadow-black/15 transition-[border-color,box-shadow] duration-300 focus-within:border-accent/60 hover:border-accent/50 hover:shadow-accent/15 ${
+        wide ? (reverse ? 'lg:flex-row-reverse' : 'lg:flex-row') : ''
       }`}
     >
       <div aria-hidden="true" className="spotlight pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div
         className={`relative overflow-hidden border-b border-border bg-surface-2 ${
-          wide ? `aspect-[16/10] lg:aspect-auto lg:min-h-[26rem] lg:shrink-0 lg:border-r lg:border-b-0 ${featured ? 'lg:w-3/5' : 'lg:w-1/2'}` : 'aspect-[16/10]'
+          wide ? `aspect-[16/10] lg:aspect-auto lg:min-h-[28rem] lg:w-3/5 lg:shrink-0 lg:border-b-0 ${reverse ? 'lg:border-l' : 'lg:border-r'}` : 'aspect-[16/10]'
         }`}
       >
         <img

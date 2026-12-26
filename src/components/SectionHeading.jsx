@@ -1,17 +1,23 @@
+import MaskText from './fx/MaskText'
 import Reveal from './Reveal'
 
-export default function SectionHeading({ id, index, eyebrow, title, children }) {
+export default function SectionHeading({ id, eyebrow, title, children }) {
   return (
-    <Reveal className="mb-12 max-w-2xl md:mb-16">
-      <p className="mb-4 flex items-center gap-3 font-display text-sm font-medium tracking-[0.2em] text-accent-text uppercase">
-        {index && <span className="text-muted">{index}</span>}
-        <span aria-hidden="true" className="h-px w-8 bg-current opacity-50" />
-        {eyebrow}
-      </p>
-      <h2 id={id} className="text-3xl font-semibold text-balance sm:text-4xl md:text-5xl">
-        {title}
+    <div className="mb-12 max-w-3xl md:mb-16">
+      <Reveal>
+        <p className="mb-5 flex items-center gap-3 font-display text-sm font-medium tracking-[0.2em] text-accent-text uppercase">
+          <span aria-hidden="true" className="h-px w-8 bg-current opacity-60" />
+          {eyebrow}
+        </p>
+      </Reveal>
+      <h2 id={id} className="text-4xl leading-[1.02] font-semibold text-balance sm:text-5xl md:text-6xl">
+        <MaskText>{title}</MaskText>
       </h2>
-      {children && <p className="mt-4 text-lg text-pretty text-muted">{children}</p>}
-    </Reveal>
+      {children && (
+        <Reveal delay={0.1}>
+          <p className="mt-5 max-w-2xl text-lg text-pretty text-muted">{children}</p>
+        </Reveal>
+      )}
+    </div>
   )
 }
