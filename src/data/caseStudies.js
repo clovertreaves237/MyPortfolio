@@ -42,7 +42,9 @@ export const caseStudies = {
       {
         id: 'principles',
         heading: 'Three rules, three rings',
-        paragraphs: ['The three rings of the logo are the three rules every topic, project and video has to follow.'],
+        paragraphs: [
+          'The three rings of the logo are the three rules every topic, project and video has to follow.',
+        ],
         cards: [
           {
             title: 'Understand the technology',
@@ -61,15 +63,32 @@ export const caseStudies = {
       {
         id: 'features',
         heading: 'What is inside',
-        paragraphs: ['Work runs in two-week cycles: study, build, record evidence, publish, review. The app is grouped the same way.'],
+        paragraphs: [
+          'Work runs in two-week cycles: study, build, record evidence, publish, review. The app is grouped the same way.',
+        ],
         table: {
           columns: ['Area', 'What I do there'],
           rows: [
-            ['Command', 'Dashboard, weekly planner and streak: live progress and this week’s blocks'],
-            ['Learn', '8 domains and 99 topics, assessments, 184 checked resources and 21 creators'],
-            ['Build', 'The flagship project, AI experiments and a register of knowledge gaps with target dates'],
-            ['Radar', 'News from 23 official feeds, each kept item labelled from “announced” to “widely supported”'],
-            ['Publish', 'Video briefs (hook, shoot plan, thumbnail idea), production and scheduling'],
+            [
+              'Command',
+              'Dashboard, weekly planner and streak: live progress and this week’s blocks',
+            ],
+            [
+              'Learn',
+              '8 domains and 99 topics, assessments, 184 checked resources and 21 creators',
+            ],
+            [
+              'Build',
+              'The flagship project, AI experiments and a register of knowledge gaps with target dates',
+            ],
+            [
+              'Radar',
+              'News from 23 official feeds, each kept item labelled from “announced” to “widely supported”',
+            ],
+            [
+              'Publish',
+              'Video briefs (hook, shoot plan, thumbnail idea), production and scheduling',
+            ],
             ['Review', 'Monthly and quarterly reviews, pre-filled with the period’s facts'],
           ],
         },
@@ -82,20 +101,44 @@ export const caseStudies = {
         id: 'how-it-works',
         heading: 'How it works',
         steps: [
-          { title: 'Plain files', text: 'Every topic, resource, gap, video and experiment is a Markdown file in git, editable in any editor or Obsidian.' },
-          { title: 'Validate and build', text: 'Node scripts check every record against the rules and turn them into data for the app.' },
-          { title: 'React app', text: 'Vite, React 19 and Tailwind 4 render the workspace. Locally, a small dev-server API writes edits back to the files.' },
-          { title: 'Static deploy', text: 'The public Netlify build is read-only. Personal progress stays in the browser, with backup and restore.' },
+          {
+            title: 'Plain files',
+            text: 'Every topic, resource, gap, video and experiment is a Markdown file in git, editable in any editor or Obsidian.',
+          },
+          {
+            title: 'Validate and build',
+            text: 'Node scripts check every record against the rules and turn them into data for the app.',
+          },
+          {
+            title: 'React app',
+            text: 'Vite, React 19 and Tailwind 4 render the workspace. Locally, a small dev-server API writes edits back to the files.',
+          },
+          {
+            title: 'Static deploy',
+            text: 'The public Netlify build is read-only. Personal progress stays in the browser, with backup and restore.',
+          },
         ],
       },
       {
         id: 'decisions',
         heading: 'Key decisions',
         cards: [
-          { title: 'Platform independent', text: 'Records are plain files, so nothing is locked inside the app.' },
-          { title: 'Low bandwidth, offline', text: 'Feeds are fetched at build time, fonts and models are self-hosted, and a service worker caches the app.' },
-          { title: 'Free first', text: 'No API keys or paid services. Machine learning runs on the device.' },
-          { title: 'Checked', text: 'A validator enforces the record rules, tests cover the business rules, and a browser audit checks layout and WCAG 2.2 AA on every page.' },
+          {
+            title: 'Platform independent',
+            text: 'Records are plain files, so nothing is locked inside the app.',
+          },
+          {
+            title: 'Low bandwidth, offline',
+            text: 'Feeds are fetched at build time, fonts and models are self-hosted, and a service worker caches the app.',
+          },
+          {
+            title: 'Free first',
+            text: 'No API keys or paid services. Machine learning runs on the device.',
+          },
+          {
+            title: 'Checked',
+            text: 'A validator enforces the record rules, tests cover the business rules, and a browser audit checks layout and WCAG 2.2 AA on every page.',
+          },
         ],
       },
       {
@@ -134,19 +177,40 @@ export const caseStudies = {
         id: 'who',
         heading: 'Who it is for',
         cards: [
-          { title: 'Riders', text: 'Book a ride in four steps from any phone, follow the driver on a map, and manage bookings, cancellations and payments.' },
-          { title: 'Drivers', text: 'Taxica’s own drivers. Each completes a Driver Portal profile, then goes online to be matched with riders nearby.' },
-          { title: 'The Taxica team', text: 'Runs the service: verifies drivers, sets the FCFA rates and handles support.' },
+          {
+            title: 'Riders',
+            text: 'Book a ride in four steps from any phone, follow the driver on a map, and manage bookings, cancellations and payments.',
+          },
+          {
+            title: 'Drivers',
+            text: 'Taxica’s own drivers. Each completes a Driver Portal profile, then goes online to be matched with riders nearby.',
+          },
+          {
+            title: 'The Taxica team',
+            text: 'Runs the service: verifies drivers, sets the FCFA rates and handles support.',
+          },
         ],
       },
       {
         id: 'booking',
         heading: 'How a booking works',
         steps: [
-          { title: 'Trip', text: 'Set pick-up and drop-off by searching, tapping the map or using the phone’s location, then pick the date, time, package and passengers. “Ride now” fills in ten minutes from now.' },
-          { title: 'Route', text: 'The map draws the trip, shows the distance and says how many drivers are available for that time.' },
-          { title: 'Driver', text: 'Taxica assigns the nearest available driver and re-checks at confirmation. Riders can choose from the list instead.' },
-          { title: 'Confirm', text: 'Review the summary and choose Mobile Money, debit or credit card. The payment is recorded as pending; nothing is charged yet.' },
+          {
+            title: 'Trip',
+            text: 'Set pick-up and drop-off by searching, tapping the map or using the phone’s location, then pick the date, time, package and passengers. “Ride now” fills in ten minutes from now.',
+          },
+          {
+            title: 'Route',
+            text: 'The map draws the trip, shows the distance and says how many drivers are available for that time.',
+          },
+          {
+            title: 'Driver',
+            text: 'Taxica assigns the nearest available driver and re-checks at confirmation. Riders can choose from the list instead.',
+          },
+          {
+            title: 'Confirm',
+            text: 'Review the summary and choose Mobile Money, debit or credit card. The payment is recorded as pending; nothing is charged yet.',
+          },
         ],
         note: {
           title: 'Matching rule',
@@ -162,7 +226,10 @@ export const caseStudies = {
         table: {
           columns: ['Part', 'What the driver provides'],
           rows: [
-            ['Personal', 'Name, Cameroon phone number, e-mail, date of birth (18+), gender and photo'],
+            [
+              'Personal',
+              'Name, Cameroon phone number, e-mail, date of birth (18+), gender and photo',
+            ],
             ['Licence', 'Number, expiry date (not expired) and a photo of the licence'],
             ['Vehicle', 'Make and model, plate, colour, seats and a photo'],
             ['Work', 'Areas or routes, working days, start and end time'],
@@ -186,11 +253,17 @@ export const caseStudies = {
       {
         id: 'live-vs-simulated',
         heading: 'What is live and what is simulated',
-        paragraphs: ['The front end is complete, but there is no backend yet. I kept the site honest about which parts stand in for the real thing.'],
+        paragraphs: [
+          'The front end is complete, but there is no backend yet. I kept the site honest about which parts stand in for the real thing.',
+        ],
         table: {
           columns: ['Feature', 'Today', 'Needs'],
           rows: [
-            ['Map, address search, routes', 'Live with OpenStreetMap', 'A production map provider at scale'],
+            [
+              'Map, address search, routes',
+              'Live with OpenStreetMap',
+              'A production map provider at scale',
+            ],
             ['Bookings and payment history', 'Saved in the rider’s browser', 'A bookings API'],
             ['Driver availability and positions', 'Demo mode', 'A driver app sending GPS'],
             ['Payments', 'Method recorded, nothing charged', 'A payment provider'],
@@ -202,9 +275,15 @@ export const caseStudies = {
         id: 'stack',
         heading: 'How it is built',
         cards: [
-          { title: 'Eleventy 3', text: 'One shared header, footer and layout, so a menu change updates every page.' },
+          {
+            title: 'Eleventy 3',
+            text: 'One shared header, footer and layout, so a menu change updates every page.',
+          },
           { title: 'No framework', text: 'Plain HTML, CSS and JavaScript.' },
-          { title: 'Maps', text: 'Leaflet 1.9.4 with OpenStreetMap tiles and Nominatim address search.' },
+          {
+            title: 'Maps',
+            text: 'Leaflet 1.9.4 with OpenStreetMap tiles and Nominatim address search.',
+          },
           { title: 'Hosting', text: 'Netlify, building from the project’s GitHub repository.' },
         ],
       },
@@ -222,15 +301,15 @@ export const caseStudies = {
   },
 
   weavonix: {
-    kicker: 'Online store · Website',
+    kicker: 'Online store concept · Website',
     summary:
-      'An online store for Weavonix Textile, the household and institutional textiles business I founded in Molyko, Buea. It sells towels, bath linens, robes, rugs and bed linens, and takes orders through WhatsApp instead of online payment.',
+      'A concept project: an online store I designed and built for Weavonix Textile, an imagined household and institutional textiles brand set in Molyko, Buea. It sells towels, bath linens, robes, rugs and bed linens, and takes orders through WhatsApp instead of online payment.',
     seoDescription:
-      'Case study: Weavonix Textile, a 21-page online store with filters, cart, WhatsApp checkout, a delivery map and a no-code product dashboard.',
+      'Case study: Weavonix Textile, a 21-page concept online store with filters, cart, WhatsApp checkout, a delivery map and a no-code product dashboard.',
     facts: [
-      { label: 'Role', value: 'Founder & developer' },
+      { label: 'Role', value: 'Designer & developer' },
       { label: 'Started', value: '28 November 2024' },
-      { label: 'Status', value: 'Ready to host, real prices pending' },
+      { label: 'Status', value: 'Concept project, ready to host' },
       { label: 'Platform', value: 'Static website, no build step' },
     ],
     stats: [
@@ -244,9 +323,18 @@ export const caseStudies = {
         id: 'who',
         heading: 'Who it is for',
         cards: [
-          { title: 'Customers', text: 'Households, hotels, clinics, gyms and other buyers in Cameroon who browse, build a cart and send an order.' },
-          { title: 'The owner', text: 'Edits products and prices in the Store Dashboard and publishes by replacing one file, without writing code.' },
-          { title: 'Developers', text: 'Can extend a plain HTML, CSS and JavaScript codebase with no build step.' },
+          {
+            title: 'Customers',
+            text: 'Households, hotels, clinics, gyms and other buyers in Cameroon who browse, build a cart and send an order.',
+          },
+          {
+            title: 'The store admin',
+            text: 'Edits products and prices in the Store Dashboard and publishes by replacing one file, without writing code.',
+          },
+          {
+            title: 'Developers',
+            text: 'Can extend a plain HTML, CSS and JavaScript codebase with no build step.',
+          },
         ],
       },
       {
@@ -255,12 +343,24 @@ export const caseStudies = {
         table: {
           columns: ['Area', 'What it does'],
           rows: [
-            ['Shop', 'Search, category and type filters, price and name sorting, quick view and shareable filter links'],
-            ['Ordering', 'Cart and wishlist saved in the browser; checkout builds the full order and opens WhatsApp'],
-            ['Delivery', 'Pick-up and drop-off by typed place or map tap, with a live fee estimate of 500 to 8 000 FCFA'],
+            [
+              'Shop',
+              'Search, category and type filters, price and name sorting, quick view and shareable filter links',
+            ],
+            [
+              'Ordering',
+              'Cart and wishlist saved in the browser; checkout builds the full order and opens WhatsApp',
+            ],
+            [
+              'Delivery',
+              'Pick-up and drop-off by typed place or map tap, with a live fee estimate of 500 to 8 000 FCFA',
+            ],
             ['Company', 'Home, story and mission, sustainability, markets, FAQs and blog'],
             ['Contact', 'A validated form sent by WhatsApp or email'],
-            ['Owner tools', 'Add, edit, duplicate and delete products, upload photos and export a new products file'],
+            [
+              'Owner tools',
+              'Add, edit, duplicate and delete products, upload photos and export a new products file',
+            ],
           ],
         },
       },
@@ -268,20 +368,44 @@ export const caseStudies = {
         id: 'how-it-works',
         heading: 'How it works',
         steps: [
-          { title: 'Static pages', text: 'Each page is one HTML file. A shared script injects the header and footer.' },
-          { title: 'Shared scripts', text: 'A store script handles cart, wishlist and prices; each page then loads its own script.' },
-          { title: 'Data as files', text: 'Products, categories and delivery fees are plain JavaScript files. Visitor state stays in the browser.' },
-          { title: 'Orders by WhatsApp', text: 'An order leaves the site only as a WhatsApp message the customer sends. Payment is arranged there.' },
+          {
+            title: 'Static pages',
+            text: 'Each page is one HTML file. A shared script injects the header and footer.',
+          },
+          {
+            title: 'Shared scripts',
+            text: 'A store script handles cart, wishlist and prices; each page then loads its own script.',
+          },
+          {
+            title: 'Data as files',
+            text: 'Products, categories and delivery fees are plain JavaScript files. Visitor state stays in the browser.',
+          },
+          {
+            title: 'Orders by WhatsApp',
+            text: 'An order leaves the site only as a WhatsApp message the customer sends. Payment is arranged there.',
+          },
         ],
       },
       {
         id: 'decisions',
         heading: 'Key decisions',
         cards: [
-          { title: 'Works anywhere', text: 'No framework, no build step and no fetch calls, so the site even runs by double-clicking index.html, offline included.' },
-          { title: 'WhatsApp, not card payments', text: 'Customers send the order by WhatsApp and arrange payment there, so the store can open without a payment provider.' },
-          { title: 'Owner-friendly', text: 'The dashboard lets the owner manage products without touching code.' },
-          { title: 'Nothing invented', text: 'Missing prices show “Price on request” and missing content shows a visible placeholder, never made-up details.' },
+          {
+            title: 'Works anywhere',
+            text: 'No framework, no build step and no fetch calls, so the site even runs by double-clicking index.html, offline included.',
+          },
+          {
+            title: 'WhatsApp, not card payments',
+            text: 'Customers send the order by WhatsApp and arrange payment there, so the store can open without a payment provider.',
+          },
+          {
+            title: 'Admin-friendly',
+            text: 'The dashboard lets whoever runs the store manage products without touching code.',
+          },
+          {
+            title: 'Nothing invented',
+            text: 'Missing prices show “Price on request” and missing content shows a visible placeholder, never made-up details.',
+          },
         ],
       },
       {
@@ -299,8 +423,8 @@ export const caseStudies = {
         id: 'next',
         heading: 'What is next',
         list: [
-          'Replace the sample prices with real prices',
-          'Add delivery and payment details, blog articles and new photos',
+          'Swap the sample products and prices for real ones if the concept is ever launched',
+          'Write the blog articles and add the remaining photos',
           'Optimise the larger photos and convert them to WebP',
           'Later: accounts, online payment with Mobile Money, order history and a French version',
         ],

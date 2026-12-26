@@ -13,7 +13,8 @@ export const profile = {
   // Small label above your name, and your method underneath it.
   title: 'The AI-Empowered Frontend Engineer',
   tagline: ['Understand the technology.', 'Challenge the output.', 'Engineer the experience.'],
-  intro: 'I design and build websites and web apps, and I learn in public: fundamentals first, AI as a collaborator, and proof for every claim.',
+  intro:
+    'I design and build websites and web apps, and I learn in public: fundamentals first, AI as a collaborator, and proof for every claim.',
 
   photo: {
     src: portrait,
@@ -25,7 +26,7 @@ export const profile = {
   // About section: each string is one paragraph.
   about: [
     "I'm Choe Clovert Nsoh, and I work as Clovert Reaves. I design and build for the web, and I run my own projects from the first sketch to the live site.",
-    'I started with Weavonix Textile, an online store for a textiles business I founded. Then came Taxica, a cab booking site for Buea, and Clovert Dev Radar, the system I use to plan, track and publish everything I learn.',
+    'I started with Weavonix Textile, a concept online store I designed and built for a textiles brand. Then came Taxica, a cab booking site for Buea, and Clovert Dev Radar, the system I use to plan, track and publish everything I learn.',
     "I use AI to move faster, but I question what it gives me before anything ships. The aim is interfaces that are accessible, quick and honest about what they can and can't do yet.",
     "Alongside my own work, I'm studying for a B.Tech in Software Engineering at Landmark Metropolitan University Institute, after finishing my HND there in 2026.",
   ],
@@ -43,7 +44,11 @@ export const profile = {
   whatsapp: { number: '237621386380', display: '+237 621 386 380' },
 
   socials: [
-    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/clovert-reaves-379119207/' },
+    {
+      label: 'LinkedIn',
+      icon: 'linkedin',
+      href: 'https://www.linkedin.com/in/clovert-reaves-379119207/',
+    },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/clovertreaves237' },
     { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@ClovertReaves' },
   ],

@@ -36,8 +36,8 @@ export const projects = [
     slug: 'weavonix',
     title: 'Weavonix Textile',
     description:
-      'An online store for a textiles business in Molyko, Buea. Customers filter 19 products across 11 categories and send their order through WhatsApp, while the owner manages products in a no-code dashboard.',
-    role: 'Founder & developer',
+      'A concept online store I designed and built for a household and institutional textiles brand. Shoppers filter 19 products across 11 categories and send their order through WhatsApp, and a no-code dashboard manages the catalogue.',
+    role: 'Designer & developer',
     started: '2024-11-28',
     tags: ['HTML', 'CSS', 'JavaScript', 'Leaflet', 'Netlify'],
     link: 'https://weavonix.netlify.app/',

@@ -7,6 +7,7 @@ import Reveal from '../components/Reveal'
 import { caseStudyPath, homeAnchor } from '../lib/routes'
 import { hostOf, screenshotFor } from '../lib/screenshots'
 import NotFound from './NotFound'
+import { cn } from '../lib/cn'
 
 function Blocks({ section }) {
   return (
@@ -32,7 +33,14 @@ function Blocks({ section }) {
         <ol className="space-y-4">
           {section.steps.map((s, i) => (
             <li key={s.title} className="flex gap-4">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-accent/40 bg-accent/10 font-display text-sm font-semibold text-accent-text">
+              <span
+                className={cn(
+                  'grid place-items-center',
+                  'size-9 shrink-0 rounded-full border border-accent/40',
+                  'font-display text-sm font-semibold',
+                  'bg-accent/10 text-accent-text',
+                )}
+              >
                 {i + 1}
               </span>
               <div className="pt-1">
@@ -80,7 +88,9 @@ function Blocks({ section }) {
       {section.note && (
         <aside className="rounded-2xl border-l-2 border-accent bg-accent/5 p-5">
           <h3 className="font-semibold">{section.note.title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-pretty text-muted">{section.note.text}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-pretty text-muted">
+            {section.note.text}
+          </p>
         </aside>
       )}
 
@@ -88,7 +98,10 @@ function Blocks({ section }) {
         <ul className="space-y-3">
           {section.list.map((item) => (
             <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-muted">
-              <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+              <span
+                aria-hidden="true"
+                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"
+              />
               {item}
             </li>
           ))}
@@ -106,7 +119,9 @@ export default function CaseStudy({ slug }) {
   useEffect(() => {
     if (!project || !study) return
     document.title = `${project.title}: case study | ${profile.name}`
-    document.querySelector('meta[name="description"]')?.setAttribute('content', study.seoDescription)
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', study.seoDescription)
   }, [project, study])
 
   if (!project || !study) return <NotFound />
@@ -117,22 +132,50 @@ export default function CaseStudy({ slug }) {
   return (
     <article className="pt-32 pb-24">
       <div className="mx-auto max-w-6xl px-6">
-        <a href={homeAnchor('projects')} className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
-          <ArrowLeft className="size-4 transition-transform motion-safe:group-hover:-translate-x-0.5" aria-hidden="true" />
+        <a
+          href={homeAnchor('projects')}
+          className={cn(
+            'group inline-flex items-center gap-2 text-sm text-muted',
+            'transition-colors hover:text-fg',
+          )}
+        >
+          <ArrowLeft
+            className={cn(
+              'size-4',
+              'transition-transform motion-safe:group-hover:-translate-x-0.5',
+            )}
+            aria-hidden="true"
+          />
           All projects
         </a>
 
         {/* Header */}
         <header className="mt-10 max-w-3xl">
-          <p className="mb-4 font-display text-sm font-medium tracking-[0.2em] text-accent-text uppercase">{study.kicker}</p>
-          <h1 className="text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.95] font-bold text-balance">{project.title}</h1>
+          <p
+            className={cn(
+              'mb-4',
+              'font-display text-sm font-medium tracking-[0.2em] uppercase',
+              'text-accent-text',
+            )}
+          >
+            {study.kicker}
+          </p>
+          <h1 className="text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.95] font-bold text-balance">
+            {project.title}
+          </h1>
           <p className="mt-6 text-xl leading-relaxed text-pretty text-muted">{study.summary}</p>
           {project.link && (
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent-strong px-6 py-3.5 font-medium text-white shadow-lg shadow-accent/25 transition-all hover:shadow-xl hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5"
+              className={cn(
+                'mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3.5',
+                'font-medium',
+                'bg-accent-strong text-on-accent shadow-lg shadow-accent/25',
+                'transition-all hover:shadow-xl',
+                'hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5',
+              )}
             >
               Visit live site
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -141,7 +184,12 @@ export default function CaseStudy({ slug }) {
           )}
         </header>
 
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl
+          className={cn(
+            'grid gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-4',
+            'mt-12 rounded-2xl border border-border bg-border',
+          )}
+        >
           {study.facts.map((f) => (
             <div key={f.label} className="bg-bg p-5">
               <dt className="text-sm text-muted">{f.label}</dt>
@@ -152,11 +200,29 @@ export default function CaseStudy({ slug }) {
 
         {/* Screenshot in a simple browser frame */}
         <Reveal className="mt-12">
-          <figure className="overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl shadow-black/20">
-            <div className="flex items-center justify-center border-b border-border bg-surface-2 px-4 py-2.5">
-              <span className="truncate rounded-md bg-bg px-3 py-1 text-xs text-muted">{hostOf(project.link) || project.title}</span>
+          <figure
+            className={cn(
+              'overflow-hidden rounded-3xl border border-border',
+              'bg-surface shadow-2xl shadow-black/20',
+            )}
+          >
+            <div
+              className={cn(
+                'flex items-center justify-center',
+                'border-b border-border bg-surface-2 px-4 py-2.5',
+              )}
+            >
+              <span className="truncate rounded-md bg-bg px-3 py-1 text-xs text-muted">
+                {hostOf(project.link) || project.title}
+              </span>
             </div>
-            <img src={shot.src} alt={shot.alt} width="1200" height="750" className="aspect-[16/10] w-full object-cover object-top" />
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width="1200"
+              height="750"
+              className="aspect-[16/10] w-full object-cover object-top"
+            />
           </figure>
         </Reveal>
 
@@ -165,7 +231,9 @@ export default function CaseStudy({ slug }) {
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {study.stats.map((s) => (
               <li key={s.label} className="rounded-2xl border border-border bg-surface/60 p-5">
-                <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</p>
+                <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                  {s.value}
+                </p>
                 <p className="mt-1 text-sm text-muted">{s.label}</p>
               </li>
             ))}
@@ -180,13 +248,25 @@ export default function CaseStudy({ slug }) {
               <ul className="space-y-2 border-l border-border text-sm">
                 {study.sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="-ml-px block border-l border-transparent pl-4 text-muted transition-colors hover:border-accent hover:text-fg">
+                    <a
+                      href={`#${s.id}`}
+                      className={cn(
+                        '-ml-px block border-l border-transparent pl-4 text-muted',
+                        'transition-colors hover:border-accent hover:text-fg',
+                      )}
+                    >
                       {s.heading}
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a href="#stack" className="-ml-px block border-l border-transparent pl-4 text-muted transition-colors hover:border-accent hover:text-fg">
+                  <a
+                    href="#stack"
+                    className={cn(
+                      '-ml-px block border-l border-transparent pl-4 text-muted',
+                      'transition-colors hover:border-accent hover:text-fg',
+                    )}
+                  >
                     Tech stack
                   </a>
                 </li>
@@ -198,7 +278,10 @@ export default function CaseStudy({ slug }) {
             {study.sections.map((section) => (
               <Reveal key={section.id}>
                 <section id={section.id} aria-labelledby={`${section.id}-title`}>
-                  <h2 id={`${section.id}-title`} className="mb-6 text-2xl font-semibold sm:text-3xl">
+                  <h2
+                    id={`${section.id}-title`}
+                    className="mb-6 text-2xl font-semibold sm:text-3xl"
+                  >
                     {section.heading}
                   </h2>
                   <Blocks section={section} />
@@ -213,7 +296,13 @@ export default function CaseStudy({ slug }) {
                 </h2>
                 <ul className="flex flex-wrap gap-2">
                   {project.tags.map((t) => (
-                    <li key={t} className="rounded-full bg-accent/10 px-3.5 py-1.5 text-sm font-medium text-accent-text">
+                    <li
+                      key={t}
+                      className={cn(
+                        'rounded-full px-3.5 py-1.5 text-sm font-medium',
+                        'bg-accent/10 text-accent-text',
+                      )}
+                    >
                       {t}
                     </li>
                   ))}
@@ -228,14 +317,38 @@ export default function CaseStudy({ slug }) {
           <Reveal className="mt-24">
             <a
               href={caseStudyPath(next.slug)}
-              className="group flex flex-col justify-between gap-6 rounded-3xl border border-border bg-surface/60 p-8 transition-all hover:border-accent/50 sm:flex-row sm:items-center md:p-10"
+              className={cn(
+                'group flex flex-col justify-between gap-6 sm:flex-row sm:items-center',
+                'rounded-3xl border border-border bg-surface/60 p-8 md:p-10',
+                'transition-all hover:border-accent/50',
+              )}
             >
               <div>
                 <p className="text-sm text-muted">Next case study</p>
-                <p className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{next.title}</p>
+                <p
+                  className={cn(
+                    'mt-2',
+                    'font-display text-3xl font-semibold tracking-tight sm:text-4xl',
+                  )}
+                >
+                  {next.title}
+                </p>
               </div>
-              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-border-strong transition-all group-hover:border-accent group-hover:bg-accent-strong group-hover:text-white">
-                <ArrowRight className="size-5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+              <span
+                className={cn(
+                  'grid place-items-center',
+                  'size-14 shrink-0 rounded-full border border-border-strong',
+                  'transition-all group-hover:border-accent',
+                  'group-hover:bg-accent-strong group-hover:text-on-accent',
+                )}
+              >
+                <ArrowRight
+                  className={cn(
+                    'size-5',
+                    'transition-transform motion-safe:group-hover:translate-x-0.5',
+                  )}
+                  aria-hidden="true"
+                />
               </span>
             </a>
           </Reveal>

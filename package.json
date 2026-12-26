@@ -8,11 +8,14 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",
-    "sync": "node scripts/sync-projects.mjs"
+    "sync": "node scripts/sync-projects.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/instrument-serif": "^6.0.0",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",
@@ -22,6 +25,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
     "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.6"

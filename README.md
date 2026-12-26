@@ -21,13 +21,13 @@ npm run preview  # previews the built site
 
 Everything you write lives in `src/data/`. You never need to touch the components to update text.
 
-| File | What it holds |
-|---|---|
-| `src/data/profile.js` | Name, full name, title, tagline, About paragraphs, photo, email, social links |
-| `src/data/skills.js` | Skill groups |
-| `src/data/projects.js` | Project cards (the first one is featured) |
-| `src/data/caseStudies.js` | The full case study page for each project (`/work/<slug>/`) |
-| `src/data/journey.js` | Journey timeline: what you started and when |
+| File                      | What it holds                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `src/data/profile.js`     | Name, full name, title, tagline, About paragraphs, photo, email, social links |
+| `src/data/skills.js`      | Skill groups                                                                  |
+| `src/data/projects.js`    | Project cards (the first one is featured)                                     |
+| `src/data/caseStudies.js` | The full case study page for each project (`/work/<slug>/`)                   |
+| `src/data/journey.js`     | Journey timeline: what you started and when                                   |
 
 Your photo lives in `src/assets/portrait.webp` (the original is `src/assets/clo.png`).
 
@@ -43,7 +43,7 @@ On GitHub this runs automatically:
 
 To add a project, add an entry with a new `slug` and `link`, then run `npm run sync`. Set `link: null` to show "Coming soon".
 
-**Optional: instant refresh.** To update the portfolio the moment you push to the project repo (instead of waiting up to 6 hours), add this step to a workflow in that repo. It needs a fine-grained token with *Contents: read & write* on `MyPortfolio`, saved as the secret `PORTFOLIO_TOKEN`:
+**Optional: instant refresh.** To update the portfolio the moment you push to the project repo (instead of waiting up to 6 hours), add this step to a workflow in that repo. It needs a fine-grained token with _Contents: read & write_ on `MyPortfolio`, saved as the secret `PORTFOLIO_TOKEN`:
 
 ```yaml
 - name: Ask the portfolio to refresh (after Netlify finishes deploying)
@@ -66,6 +66,18 @@ Messages are delivered to your email by [FormSubmit](https://formsubmit.co), wit
 ### Search engines and link previews
 
 After the Vite build, `scripts/postbuild.mjs` renders every page in Chrome and saves the finished HTML, prints the CV to PDF, and draws a preview image for each page (`og/*.png`) for LinkedIn, WhatsApp and X. If Chrome is missing it skips these steps and the site still works.
+
+## Code style
+
+The code is formatted automatically with [Prettier](https://prettier.io) (100-character lines, Tailwind classes sorted).
+
+```bash
+npm run format        # format every file
+npm run format:check  # check without changing anything
+```
+
+Long Tailwind class lists are written with the small `cn()` helper (`src/lib/cn.js`), one group per line:
+layout, then box (size, spacing, border), then text, then colour, then states (hover, focus, motion).
 
 ## Deploy to GitHub Pages
 

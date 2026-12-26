@@ -41,63 +41,201 @@ const pages = [
     file: 'dist/cv/index.html',
     og: 'home',
     title: 'CV: Choe Clovert Nsoh (Clovert Reaves)',
-    description: 'CV of Choe Clovert Nsoh (Clovert Reaves), frontend engineer: projects, experience, skills and education.',
+    description:
+      'CV of Choe Clovert Nsoh (Clovert Reaves), frontend engineer: projects, experience, skills and education.',
   },
 ]
 
 // ---------- Preview images ----------
-const dataUri = async (path, type) => `data:${type};base64,${(await readFile(path)).toString('base64')}`
-const fonts = `
-  @font-face { font-family: 'SG'; src: url(${await dataUri('node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 300 700; }
-  @font-face { font-family: 'IN'; src: url(${await dataUri('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 100 900; }
+
+const FONT_FILES = {
+  display:
+    'node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2',
+  body: 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+}
+
+async function dataUri(path, type) {
+  const file = await readFile(path)
+  return `data:${type};base64,${file.toString('base64')}`
+}
+
+const fontFaces = `
+  @font-face {
+    font-family: 'Display';
+    src: url(${await dataUri(FONT_FILES.display, 'font/woff2')}) format('woff2');
+    font-weight: 300 700;
+  }
+  @font-face {
+    font-family: 'Body';
+    src: url(${await dataUri(FONT_FILES.body, 'font/woff2')}) format('woff2');
+    font-weight: 100 900;
+  }
 `
-const ogShell = (body) => `<!doctype html><html><head><style>${fonts}
+
+// Shared look for every preview card: brand colours, glows, type styles.
+const ogStyles = `
+  ${fontFaces}
+
   * { margin: 0; box-sizing: border-box; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #0a0a0f; color: #f4f4f5; font-family: 'IN', sans-serif; position: relative; }
+
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #080c1c;
+    color: #f3f4f8;
+    font-family: 'Body', sans-serif;
+  }
+
   .glow { position: absolute; border-radius: 50%; filter: blur(110px); }
-  .brand { font-family: 'SG'; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
-  .brand b { color: #8b5cf6; }
-  .kicker { font-family: 'SG'; font-size: 20px; letter-spacing: 0.18em; text-transform: uppercase; color: #a78bfa; }
-</style></head><body>
-  <div class="glow" style="width:700px;height:700px;left:-200px;top:-300px;background:#8b5cf6;opacity:.35"></div>
-  <div class="glow" style="width:500px;height:500px;right:-150px;bottom:-250px;background:#22d3ee;opacity:.18"></div>
-  ${body}</body></html>`
+  .glow--blue { width: 700px; height: 700px; left: -200px; top: -300px; background: #3651d4; opacity: 0.45; }
+  .glow--gold { width: 500px; height: 500px; right: -150px; bottom: -250px; background: #fdbe2b; opacity: 0.16; }
+
+  .display { font-family: 'Display', sans-serif; }
+  .muted { color: #a3abc2; }
+  .gold { color: #fdc94f; }
+  .blue { color: #8fa8ff; }
+
+  .brand { font-family: 'Display'; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
+  .brand b { color: #fdbe2b; }
+
+  .kicker {
+    font-family: 'Display';
+    font-size: 20px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fdc94f;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    font-size: 19px;
+  }
+  .badge__dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .headline { font-family: 'Display'; font-weight: 700; letter-spacing: -0.03em; }
+
+  /* Home card */
+  .home__text { position: absolute; left: 80px; top: 72px; width: 640px; }
+  .home__name { font-size: 112px; line-height: 0.92; margin-top: 34px; }
+  .home__title { font-size: 32px; margin-top: 26px; }
+  .home__tagline { font-size: 22px; margin-top: 22px; }
+  .home__rings { position: absolute; right: 40px; top: 40px; }
+  .home__portrait { position: absolute; right: 70px; bottom: 0; width: 400px; }
+
+  /* Project card */
+  .project__text {
+    position: absolute;
+    left: 72px;
+    top: 64px;
+    bottom: 64px;
+    width: 470px;
+    display: flex;
+    flex-direction: column;
+  }
+  .project__bottom { margin-top: auto; }
+  .project__title { line-height: 0.95; margin-top: 18px; }
+  .project__meta { font-size: 22px; line-height: 1.45; margin-top: 22px; }
+  .project__shot {
+    position: absolute;
+    left: 600px;
+    top: 70px;
+    width: 680px;
+    height: 490px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  .project__shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+`
+
+function ogPage(body) {
+  return `<!doctype html>
+<html>
+  <head>
+    <style>${ogStyles}</style>
+  </head>
+  <body>
+    <div class="glow glow--blue"></div>
+    <div class="glow glow--gold"></div>
+    ${body}
+  </body>
+</html>`
+}
+
+const rings = `
+  <svg class="home__rings" width="460" height="460" viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fdbe2b" />
+        <stop offset="1" stop-color="#8fa8ff" />
+      </linearGradient>
+    </defs>
+    <circle cx="200" cy="200" r="190" fill="none" stroke="url(#g)"
+      stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round" />
+    <circle cx="200" cy="200" r="150" fill="none" stroke="url(#g)" stroke-width="1.25" opacity=".55" />
+    <circle cx="200" cy="200" r="108" fill="none" stroke="url(#g)" stroke-width="1" opacity=".35" />
+  </svg>
+`
 
 async function homeCard() {
   const portrait = await dataUri('src/assets/portrait.webp', 'image/webp')
-  return ogShell(`
-    <div style="position:absolute;left:80px;top:72px;width:640px">
-      <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.12);border-radius:999px;padding:8px 16px;font-size:19px">
-        <span style="width:10px;height:10px;border-radius:50%;background:#10b981"></span> Open to freelance &amp; full-time roles
+
+  return ogPage(`
+    <div class="home__text">
+      <div class="badge">
+        <span class="badge__dot"></span>
+        Open to freelance &amp; full-time roles
       </div>
-      <h1 style="font-family:'SG';font-weight:700;font-size:112px;line-height:.92;letter-spacing:-0.03em;margin-top:34px">Clovert<br>Reaves</h1>
-      <p style="font-family:'SG';font-size:32px;color:#a1a1aa;margin-top:26px">The AI-Empowered Frontend Engineer</p>
-      <p style="font-size:22px;margin-top:22px"><span>Understand the technology.</span> <span style="color:#a78bfa">Challenge the output.</span> <span style="color:#22d3ee">Engineer the experience.</span></p>
+
+      <h1 class="headline home__name">Clovert<br />Reaves</h1>
+
+      <p class="display muted home__title">The AI-Empowered Frontend Engineer</p>
+
+      <p class="home__tagline">
+        <span>Understand the technology.</span>
+        <span class="gold">Challenge the output.</span>
+        <span class="blue">Engineer the experience.</span>
+      </p>
     </div>
-    <svg style="position:absolute;right:40px;top:40px" width="460" height="460" viewBox="0 0 400 400">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-      <circle cx="200" cy="200" r="190" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
-      <circle cx="200" cy="200" r="150" fill="none" stroke="url(#g)" stroke-width="1.25" opacity=".55"/>
-      <circle cx="200" cy="200" r="108" fill="none" stroke="url(#g)" stroke-width="1" opacity=".35"/>
-    </svg>
-    <img src="${portrait}" style="position:absolute;right:70px;bottom:0;width:400px">`)
+
+    ${rings}
+
+    <img class="home__portrait" src="${portrait}" />
+  `)
 }
 
-async function projectCard(p) {
-  const shot = await dataUri(`src/assets/live/${p.slug}.webp`, 'image/webp').catch(() => null)
-  const study = caseStudies[p.slug]
-  return ogShell(`
-    <div style="position:absolute;left:72px;top:64px;width:470px;bottom:64px;display:flex;flex-direction:column">
+async function projectCard(project) {
+  const study = caseStudies[project.slug]
+  const shot = await dataUri(`src/assets/live/${project.slug}.webp`, 'image/webp').catch(() => null)
+
+  const kind = study.kicker.split('·')[0].trim()
+  const titleSize = project.title.length > 14 ? 66 : 84
+  const meta = [project.role, ...project.tags.slice(0, 3)].join(' · ')
+
+  return ogPage(`
+    <div class="project__text">
       <div class="brand">Clovert Reaves<b>.</b></div>
-      <div style="margin-top:auto">
-        <div class="kicker">Case study · ${escape(study.kicker.split('·')[0].trim())}</div>
-        <h1 style="font-family:'SG';font-weight:700;font-size:${p.title.length > 14 ? 66 : 84}px;line-height:.95;letter-spacing:-0.03em;margin-top:18px">${escape(p.title)}</h1>
-        <p style="font-size:22px;line-height:1.45;color:#a1a1aa;margin-top:22px">${escape(p.role)} · ${escape(p.tags.slice(0, 3).join(' · '))}</p>
+
+      <div class="project__bottom">
+        <div class="kicker">Case study · ${escape(kind)}</div>
+        <h1 class="headline project__title" style="font-size: ${titleSize}px">
+          ${escape(project.title)}
+        </h1>
+        <p class="muted project__meta">${escape(meta)}</p>
       </div>
     </div>
-    ${shot ? `<div style="position:absolute;left:600px;top:70px;width:680px;height:490px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5)">
-      <img src="${shot}" style="width:100%;height:100%;object-fit:cover;object-position:left top">
-    </div>` : ''}`)
+
+    ${shot ? `<div class="project__shot"><img src="${shot}" /></div>` : ''}
+  `)
 }
 
 // ---------- Render with Chrome ----------
@@ -105,12 +243,19 @@ const rendered = {}
 let ogMade = false
 let server, browser
 try {
-  server = await preview({ preview: { port: 4399, strictPort: false, open: false }, logLevel: 'silent' })
+  server = await preview({
+    preview: { port: 4399, strictPort: false, open: false },
+    logLevel: 'silent',
+  })
   const base = server.resolvedUrls.local[0] // e.g. http://localhost:4399/MyPortfolio/
   browser = await chromium.launch({ channel: 'chrome', headless: true })
 
   for (const page of pages) {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' })
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      reducedMotion: 'reduce',
+      colorScheme: 'light',
+    })
     await ctx.addInitScript(() => {
       window.__PRERENDER__ = true
     })
@@ -121,7 +266,12 @@ try {
 
     if (page.route === 'cv/') {
       await tab.emulateMedia({ media: 'print', colorScheme: 'light' })
-      await tab.pdf({ path: `dist/${CV_FILE}`, format: 'A4', printBackground: true, preferCSSPageSize: true })
+      await tab.pdf({
+        path: `dist/${CV_FILE}`,
+        format: 'A4',
+        printBackground: true,
+        preferCSSPageSize: true,
+      })
       console.log(`wrote dist/${CV_FILE}`)
     }
     await ctx.close()
@@ -130,7 +280,10 @@ try {
 
   await mkdir('dist/og', { recursive: true })
   const ogTab = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-  for (const [name, html] of [['home', await homeCard()], ...(await Promise.all(projects.map(async (p) => [p.slug, await projectCard(p)])))]) {
+  for (const [name, html] of [
+    ['home', await homeCard()],
+    ...(await Promise.all(projects.map(async (p) => [p.slug, await projectCard(p)]))),
+  ]) {
     await ogTab.setContent(html, { waitUntil: 'load' })
     await ogTab.evaluate(() => document.fonts.ready)
     await ogTab.screenshot({ path: `dist/og/${name}.png` })
@@ -151,24 +304,40 @@ function build(page) {
   if (page.title) {
     html = html
       .replace(/<title>[^<]*<\/title>/, `<title>${escape(page.title)}</title>`)
-      .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${escape(page.description)}$2`)
+      .replace(
+        /(<meta\s+name="description"\s+content=")[^"]*(")/,
+        `$1${escape(page.description)}$2`,
+      )
       .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${escape(page.title)}$2`)
-      .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${escape(page.description)}$2`)
+      .replace(
+        /(<meta\s+property="og:description"\s+content=")[^"]*(")/,
+        `$1${escape(page.description)}$2`,
+      )
   }
   html = html
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
   if (ogMade) {
-    const img = `${SITE}og/${page.og}.png`
+    const image = `${SITE}og/${page.og}.png`
+    const imageTags = [
+      `<meta property="og:image" content="${image}" />`,
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="630" />',
+      `<meta name="twitter:image" content="${image}" />`,
+    ]
+
     html = html
-      .replace('<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />')
       .replace(
-        '</head>',
-        `    <meta property="og:image" content="${img}" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta name="twitter:image" content="${img}" />\n  </head>`,
+        '<meta name="twitter:card" content="summary" />',
+        '<meta name="twitter:card" content="summary_large_image" />',
       )
+      .replace('</head>', `    ${imageTags.join('\n    ')}\n  </head>`)
   }
   if (rendered[page.route]) {
-    html = html.replace('<div id="root"></div>', `<div id="root" data-prerendered>${rendered[page.route]}</div>`)
+    html = html.replace(
+      '<div id="root"></div>',
+      `<div id="root" data-prerendered>${rendered[page.route]}</div>`,
+    )
   }
   return html
 }
@@ -180,12 +349,23 @@ for (const page of pages) {
 }
 
 // Unknown addresses show the app's own "page not found" screen.
-await writeFile('dist/404.html', template.replace('<head>', '<head>\n    <meta name="robots" content="noindex" />'))
-
-const urls = pages.map((p) => SITE + p.route)
 await writeFile(
-  'dist/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`,
+  'dist/404.html',
+  template.replace('<head>', '<head>\n    <meta name="robots" content="noindex" />'),
 )
-await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`)
+
+const sitemapEntries = pages.map((page) => `  <url><loc>${SITE}${page.route}</loc></url>`)
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapEntries,
+  '</urlset>',
+  '',
+].join('\n')
+
+const robots = ['User-agent: *', 'Allow: /', `Sitemap: ${SITE}sitemap.xml`, ''].join('\n')
+
+await writeFile('dist/sitemap.xml', sitemap)
+await writeFile('dist/robots.txt', robots)
 console.log('wrote dist/404.html, dist/sitemap.xml and dist/robots.txt')

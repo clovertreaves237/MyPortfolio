@@ -3,6 +3,7 @@ import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { caseStudyPath, cvPagePath, homeAnchor } from '../lib/routes'
 import BrandIcon from './BrandIcons'
+import { cn } from '../lib/cn'
 
 export default function Footer() {
   return (
@@ -16,7 +17,13 @@ export default function Footer() {
             </p>
             <p className="mt-3 max-w-sm text-muted">{profile.title}</p>
             <p className="mt-1 text-sm text-muted">{profile.availability}</p>
-            <a href={cvPagePath} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent-text">
+            <a
+              href={cvPagePath}
+              className={cn(
+                'mt-5 inline-flex items-center gap-2 text-sm font-medium',
+                'text-accent-text',
+              )}
+            >
               View my CV
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
@@ -27,7 +34,10 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               {projects.map((p) => (
                 <li key={p.slug}>
-                  <a href={caseStudyPath(p.slug)} className="text-muted transition-colors hover:text-fg">
+                  <a
+                    href={caseStudyPath(p.slug)}
+                    className="text-muted transition-colors hover:text-fg"
+                  >
                     {p.title}
                   </a>
                 </li>
@@ -44,7 +54,10 @@ export default function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
+                    className={cn(
+                      'inline-flex items-center gap-2 text-muted',
+                      'transition-colors hover:text-fg',
+                    )}
                   >
                     <BrandIcon name={s.icon} className="size-4" />
                     {s.label}
@@ -56,21 +69,53 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+        <div
+          className={cn(
+            'flex flex-col-reverse items-start justify-between',
+            'gap-4 sm:flex-row sm:items-center',
+            'mt-14 border-t border-border pt-6',
+          )}
+        >
           <p className="text-sm text-muted">
             &copy; {new Date().getFullYear()} {profile.name} ({profile.fullName})
           </p>
-          <a href={homeAnchor('top')} className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
+          <a
+            href={homeAnchor('top')}
+            className={cn(
+              'group inline-flex items-center gap-2 text-sm text-muted',
+              'transition-colors hover:text-fg',
+            )}
+          >
             Back to top
-            <ArrowUp className="size-4 transition-transform motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
+            <ArrowUp
+              className={cn(
+                'size-4',
+                'transition-transform motion-safe:group-hover:-translate-y-0.5',
+              )}
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
 
       {/* Giant wordmark, cropped at the bottom edge */}
       <div aria-hidden="true" className="relative overflow-hidden">
-        <p className="-mb-[0.22em] text-center font-display text-[14.6vw] leading-[0.8] font-bold tracking-[-0.05em] whitespace-nowrap select-none">
-          <span className="bg-linear-to-b from-fg/90 via-fg/25 to-transparent bg-clip-text text-transparent">{profile.name}</span>
+        <p
+          className={cn(
+            '-mb-[0.22em]',
+            'text-center font-display text-[14.6vw] leading-[0.8]',
+            'font-bold tracking-[-0.05em] whitespace-nowrap',
+            'select-none',
+          )}
+        >
+          <span
+            className={cn(
+              'bg-linear-to-b from-fg/90 via-fg/25',
+              'to-transparent bg-clip-text text-transparent',
+            )}
+          >
+            {profile.name}
+          </span>
         </p>
       </div>
     </footer>

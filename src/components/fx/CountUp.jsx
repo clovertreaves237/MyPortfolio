@@ -12,7 +12,11 @@ export default function CountUp({ value, duration = 1.6, className = '' }) {
 
   useEffect(() => {
     if (skip || !inView) return
-    const controls = animate(0, value, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setShown(Math.round(v)) })
+    const controls = animate(0, value, {
+      duration,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setShown(Math.round(v)),
+    })
     return () => controls.stop()
   }, [inView, skip, value, duration])
 

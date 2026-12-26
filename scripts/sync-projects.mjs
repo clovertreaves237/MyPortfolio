@@ -49,7 +49,11 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true })
 for (const project of projects) {
   if (!project.link) continue
   const url = project.previewUrl || project.link
-  const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce', colorScheme: 'light' })
+  const context = await browser.newContext({
+    viewport: VIEWPORT,
+    reducedMotion: 'reduce',
+    colorScheme: 'light',
+  })
   const page = await context.newPage()
 
   try {
@@ -60,10 +64,16 @@ for (const project of projects) {
     // Hide the floating "Powered by Netlify" badge so it isn't in the screenshot.
     await page.evaluate(() => {
       for (const el of document.querySelectorAll('body *')) {
-        if (getComputedStyle(el).position === 'fixed' && /Powered by Netlify/i.test(el.textContent || '')) el.remove()
+        if (
+          getComputedStyle(el).position === 'fixed' &&
+          /Powered by Netlify/i.test(el.textContent || '')
+        )
+          el.remove()
       }
       document
-        .querySelectorAll('#nl-badge-frame, iframe[id*="badge" i], netlify-badge, [id*="netlify-badge" i], [class*="netlify-badge" i]')
+        .querySelectorAll(
+          '#nl-badge-frame, iframe[id*="badge" i], netlify-badge, [id*="netlify-badge" i], [class*="netlify-badge" i]',
+        )
         .forEach((el) => el.remove())
     })
 
@@ -83,7 +93,10 @@ for (const project of projects) {
     const metaDifferent = before?.title !== meta.title || before?.description !== meta.description
 
     if (looksDifferent) {
-      await sharp(png).resize({ width: 1200 }).webp({ quality: 80 }).toFile(`${SHOT_DIR}/${project.slug}.webp`)
+      await sharp(png)
+        .resize({ width: 1200 })
+        .webp({ quality: 80 })
+        .toFile(`${SHOT_DIR}/${project.slug}.webp`)
     }
 
     if (looksDifferent || metaDifferent) {
@@ -95,7 +108,9 @@ for (const project of projects) {
         fingerprint: looksDifferent ? print : before.fingerprint,
       }
       changed = true
-      console.log(`UPDATED  ${project.slug}  (visual difference ${diff === Infinity ? 'new' : diff.toFixed(1)})`)
+      console.log(
+        `UPDATED  ${project.slug}  (visual difference ${diff === Infinity ? 'new' : diff.toFixed(1)})`,
+      )
     } else {
       console.log(`same     ${project.slug}  (visual difference ${diff.toFixed(1)})`)
     }

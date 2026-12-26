@@ -39,5 +39,11 @@ export const cv = {
     },
   ],
 
-  softSkills: ['Analytical problem solving', 'Clear communication', 'Cross-functional collaboration', 'Time management', 'Adaptability'],
+  softSkills: [
+    'Analytical problem solving',
+    'Clear communication',
+    'Cross-functional collaboration',
+    'Time management',
+    'Adaptability',
+  ],
 }

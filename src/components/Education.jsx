@@ -2,16 +2,30 @@ import { GraduationCap, Award } from 'lucide-react'
 import { education, training } from '../data/education'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
+import { cn } from '../lib/cn'
 
 export default function Education() {
   return (
     <section id="education" aria-labelledby="education-title" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading id="education-title" eyebrow="Education" title="Education & training" />
+        <SectionHeading
+          id="education-title"
+          eyebrow="Education"
+          title={
+            <>
+              Education &amp; <em>training</em>
+            </>
+          }
+        />
 
         <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
           <Reveal className="h-full">
-            <div className="h-full rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur sm:p-8">
+            <div
+              className={cn(
+                'h-full rounded-2xl border border-border p-6 sm:p-8',
+                'bg-surface/60 backdrop-blur',
+              )}
+            >
               <h3 className="mb-6 flex items-center gap-2 text-lg font-semibold">
                 <GraduationCap className="size-5 text-accent-text" aria-hidden="true" />
                 Education
@@ -22,9 +36,13 @@ export default function Education() {
                     <div>
                       <p className="font-semibold">{e.title}</p>
                       <p className="text-sm text-muted">{e.school}</p>
-                      {e.detail && <p className="mt-2 text-sm text-pretty text-muted">{e.detail}</p>}
+                      {e.detail && (
+                        <p className="mt-2 text-sm text-pretty text-muted">{e.detail}</p>
+                      )}
                     </div>
-                    <p className="font-display text-sm text-accent-text sm:text-right">{e.period}</p>
+                    <p className="font-display text-sm text-accent-text sm:text-right">
+                      {e.period}
+                    </p>
                   </li>
                 ))}
               </ol>
@@ -32,9 +50,14 @@ export default function Education() {
           </Reveal>
 
           <Reveal delay={0.08} className="h-full">
-            <div className="h-full rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur sm:p-8">
+            <div
+              className={cn(
+                'h-full rounded-2xl border border-border p-6 sm:p-8',
+                'bg-surface/60 backdrop-blur',
+              )}
+            >
               <h3 className="mb-6 flex items-center gap-2 text-lg font-semibold">
-                <Award className="size-5 text-cyan" aria-hidden="true" />
+                <Award className="size-5 text-accent-2" aria-hidden="true" />
                 Training & events
               </h3>
               <ul className="divide-y divide-border">

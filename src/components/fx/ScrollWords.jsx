@@ -25,7 +25,11 @@ export default function ScrollWords({ text, className = '' }) {
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((w, i) => (
-          <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+          <Word
+            key={i}
+            progress={scrollYProgress}
+            range={[i / words.length, (i + 1) / words.length]}
+          >
             {w}
           </Word>
         ))}

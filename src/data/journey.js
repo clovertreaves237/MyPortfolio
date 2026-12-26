@@ -42,10 +42,10 @@ export const journey = [
   {
     date: '2024-11-28',
     kind: 'project',
-    title: 'Founded Weavonix Textile',
-    role: 'Founder & developer',
+    title: 'Started Weavonix Textile',
+    role: 'Designer & developer',
     summary:
-      'Started a household and institutional textiles business in Molyko, Buea, and began building its online store, where orders are sent through WhatsApp.',
+      'Began my first full project: a concept online store for a textiles brand, with filters, a cart, WhatsApp checkout and a delivery map.',
     slug: 'weavonix',
   },
   {

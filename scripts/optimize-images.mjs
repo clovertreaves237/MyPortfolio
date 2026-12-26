@@ -25,7 +25,9 @@ async function walk(dir) {
       .webp({ quality: 82 })
       .toFile(out)
     const before = (await stat(path)).size
-    console.log(`${path} -> ${out}  (${Math.round(before / 1024)} KB -> ${Math.round(info.size / 1024)} KB)`)
+    console.log(
+      `${path} -> ${out}  (${Math.round(before / 1024)} KB -> ${Math.round(info.size / 1024)} KB)`,
+    )
   }
 }
 

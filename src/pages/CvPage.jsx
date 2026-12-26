@@ -6,11 +6,21 @@ import { profile, site } from '../data/profile'
 import { projects } from '../data/projects'
 import { skills } from '../data/skills'
 import { cvDownload, formatDate } from '../lib/routes'
+import { cn } from '../lib/cn'
 
 const hostPath = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 function Heading({ children }) {
-  return <h2 className="mb-3 border-b border-zinc-300 pb-1 text-[11px] font-semibold tracking-[0.18em] text-violet-700 uppercase">{children}</h2>
+  return (
+    <h2
+      className={cn(
+        'mb-3 border-b border-zinc-300 pb-1',
+        'text-[11px] font-semibold tracking-[0.18em] text-[#2b3f99] uppercase',
+      )}
+    >
+      {children}
+    </h2>
+  )
 }
 
 // The CV sheet uses fixed light colours so it looks the same on screen, in print and as a PDF.
@@ -23,13 +33,22 @@ export default function CvPage() {
 
   return (
     <div className="pt-28 pb-24 print:p-0">
-      <div className="mx-auto mb-6 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-6 print:hidden">
+      <div
+        className={cn(
+          'flex flex-wrap items-center justify-between gap-3',
+          'mx-auto mb-6 max-w-[210mm] px-6 print:hidden',
+        )}
+      >
         <p className="text-sm text-muted">This CV is built from the same details as the website.</p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-medium transition-colors hover:border-accent/60"
+            className={cn(
+              'inline-flex items-center gap-2',
+              'rounded-xl border border-border px-4 py-2.5',
+              'text-sm font-medium transition-colors hover:border-accent/60',
+            )}
           >
             <Printer className="size-4" aria-hidden="true" />
             Print
@@ -38,7 +57,10 @@ export default function CvPage() {
             <a
               href={cvDownload}
               download="Clovert-Reaves-CV.pdf"
-              className="inline-flex items-center gap-2 rounded-xl bg-accent-strong px-4 py-2.5 text-sm font-medium text-white"
+              className={cn(
+                'inline-flex items-center gap-2 rounded-xl px-4 py-2.5',
+                'bg-accent-strong text-sm font-medium text-on-accent',
+              )}
             >
               <Download className="size-4" aria-hidden="true" />
               Download PDF
@@ -49,17 +71,43 @@ export default function CvPage() {
 
       <article
         id="cv-sheet"
-        className="mx-auto max-w-[210mm] bg-white px-[13mm] py-[11mm] text-[12px] leading-[1.45] text-zinc-800 shadow-2xl shadow-black/30 ring-1 ring-black/5 print:max-w-none print:px-0 print:py-0 print:shadow-none print:ring-0"
+        className={cn(
+          'mx-auto max-w-[210mm] px-[13mm] py-[11mm] ring-1 ring-black/5',
+          'text-[12px] leading-[1.45]',
+          'bg-white text-zinc-800 shadow-2xl shadow-black/30',
+          'print:max-w-none print:px-0 print:py-0 print:shadow-none print:ring-0',
+        )}
       >
         {/* Header */}
-        <header className="flex flex-col justify-between gap-4 border-b-2 border-violet-600 pb-5 sm:flex-row sm:items-end">
+        <header
+          className={cn(
+            'flex flex-col justify-between gap-4 sm:flex-row sm:items-end',
+            'border-b-2 border-[#fdbe2b] pb-5',
+          )}
+        >
           <div>
-            <h1 className="font-display text-[30px] leading-none font-bold tracking-tight text-zinc-950">{profile.fullName}</h1>
+            <h1
+              className={cn(
+                'font-display text-[30px] leading-none font-bold tracking-tight',
+                'text-zinc-950',
+              )}
+            >
+              {profile.fullName}
+            </h1>
             <p className="mt-2 font-display text-[15px] font-medium text-zinc-600">
-              {cv.headline} · known as <span className="text-violet-700">{profile.name}</span>
+              {cv.headline} · known as <span className="text-[#2b3f99]">{profile.name}</span>
             </p>
-            <p className="mt-3 inline-block rounded-md bg-violet-50 px-2.5 py-1 text-[11.5px] font-medium text-violet-800">{profile.availability}</p>
-            <p className="mt-2 text-[11.5px] text-zinc-600">Languages: {profile.languages.join(', ')}</p>
+            <p
+              className={cn(
+                'mt-3 inline-block rounded-md px-2.5 py-1',
+                'bg-[#fff6dd] text-[11.5px] font-medium text-[#6b4700]',
+              )}
+            >
+              {profile.availability}
+            </p>
+            <p className="mt-2 text-[11.5px] text-zinc-600">
+              Languages: {profile.languages.join(', ')}
+            </p>
           </div>
           <ul className="space-y-0.5 text-[11.5px] text-zinc-600 sm:text-right">
             <li>{profile.location}</li>
@@ -78,7 +126,12 @@ export default function CvPage() {
           </ul>
         </header>
 
-        <div className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-[1fr_215px] print:grid-cols-[1fr_215px]">
+        <div
+          className={cn(
+            'mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-[1fr_215px]',
+            'print:grid-cols-[1fr_215px]',
+          )}
+        >
           {/* Main column */}
           <div className="space-y-4">
             <section>
@@ -95,11 +148,16 @@ export default function CvPage() {
                       <p className="font-semibold text-zinc-950">
                         {p.title} <span className="font-normal text-zinc-500">· {p.role}</span>
                       </p>
-                      <p className="text-[11px] text-zinc-500">Since {formatDate(p.started, { month: 'short', year: 'numeric' })}</p>
+                      <p className="text-[11px] text-zinc-500">
+                        Since {formatDate(p.started, { month: 'short', year: 'numeric' })}
+                      </p>
                     </div>
                     <p className="mt-0.5 text-pretty">{p.description}</p>
                     <p className="mt-0.5 text-[11px] text-zinc-500">
-                      {p.tags.join(' · ')} · <a href={p.link} className="text-violet-700">{hostPath(p.link).split('/')[0]}</a>
+                      {p.tags.join(' · ')} ·{' '}
+                      <a href={p.link} className="text-[#2b3f99]">
+                        {hostPath(p.link).split('/')[0]}
+                      </a>
                     </p>
                   </li>
                 ))}
@@ -118,7 +176,7 @@ export default function CvPage() {
                       <p className="text-[11px] text-zinc-500">{x.period}</p>
                     </div>
                     {x.points.length > 0 && (
-                      <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-violet-500">
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#e0a100]">
                         {x.points.map((pt) => (
                           <li key={pt}>{pt}</li>
                         ))}
@@ -138,7 +196,9 @@ export default function CvPage() {
                 {skills.map((g) => (
                   <div key={g.group} className="break-inside-avoid">
                     <p className="text-[11px] font-semibold text-zinc-950">{g.group}</p>
-                    <p className="text-[11.5px] text-zinc-600">{g.items.map((s) => s.name).join(', ')}</p>
+                    <p className="text-[11.5px] text-zinc-600">
+                      {g.items.map((s) => s.name).join(', ')}
+                    </p>
                   </div>
                 ))}
                 <div>
@@ -155,7 +215,7 @@ export default function CvPage() {
                   <li key={e.title} className="break-inside-avoid">
                     <p className="text-[11.5px] font-semibold text-zinc-950">{e.title}</p>
                     <p className="text-[11px] text-zinc-600">{e.school}</p>
-                    <p className="text-[11px] text-violet-700">{e.period}</p>
+                    <p className="text-[11px] text-[#2b3f99]">{e.period}</p>
                   </li>
                 ))}
               </ul>
@@ -164,14 +224,16 @@ export default function CvPage() {
             <section>
               <Heading>Training & events</Heading>
               <ul className="space-y-2">
-                {training.filter((t) => !t.internship).map((t) => (
-                  <li key={t.title + t.org} className="break-inside-avoid">
-                    <p className="text-[11.5px] font-semibold text-zinc-950">{t.title}</p>
-                    <p className="text-[11px] text-zinc-600">
-                      {t.org} · {t.period}
-                    </p>
-                  </li>
-                ))}
+                {training
+                  .filter((t) => !t.internship)
+                  .map((t) => (
+                    <li key={t.title + t.org} className="break-inside-avoid">
+                      <p className="text-[11.5px] font-semibold text-zinc-950">{t.title}</p>
+                      <p className="text-[11px] text-zinc-600">
+                        {t.org} · {t.period}
+                      </p>
+                    </li>
+                  ))}
               </ul>
             </section>
           </aside>

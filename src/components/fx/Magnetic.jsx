@@ -20,7 +20,13 @@ export default function Magnetic({ children, strength = 0.25, className = '' }) 
   }
 
   return (
-    <motion.div ref={ref} onPointerMove={onMove} onPointerLeave={reset} style={{ x, y }} className={`inline-flex ${className}`}>
+    <motion.div
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+      style={{ x, y }}
+      className={`inline-flex ${className}`}
+    >
       {children}
     </motion.div>
   )

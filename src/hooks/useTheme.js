@@ -10,7 +10,9 @@ export function useTheme() {
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0A0A0F' : '#FAFAFA')
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#080C1C' : '#F7F6F2')
   }, [theme])
 
   // Pass the click event to grow the new theme in a circle from the button.

@@ -1,43 +1,49 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/space-grotesk';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import 'tailwindcss';
 
 /* `dark:` utilities follow the .dark class on <html> (set by the theme toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Colour tokens ----------
-   Light mode is the base; .dark overrides it.
-   Change colours here and the whole site follows. */
+/* ---------- Colour tokens: Clovert Gold + Radar Navy ----------
+   Taken from the Clovert Dev Radar brand (navy #0A1437, gold #FDBE2B).
+   Light mode is the base; .dark overrides it. Change colours here and the
+   whole site follows. Every text colour passes WCAG AA contrast. */
 :root {
-  --bg: #fafafa;
+  --bg: #f7f6f2; /* warm paper */
   --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --border: rgb(10 10 15 / 0.1);
-  --border-strong: rgb(10 10 15 / 0.18);
-  --fg: #0a0a0f;
-  --muted: #52525b;
-  --accent: #8b5cf6; /* decorative: glows, dots, rings */
-  --accent-strong: #6d28d9; /* filled buttons (AA contrast with white) */
-  --accent-text: #6d28d9;
-  --cyan: #0e7490;
-  --glow-opacity: 0.16;
-  --noise-opacity: 0.035;
+  --surface-2: #efeee8;
+  --border: rgb(10 20 55 / 0.1);
+  --border-strong: rgb(10 20 55 / 0.2);
+  --fg: #0a1437; /* brand navy */
+  --muted: #4b5470;
+  --accent: #f2a900; /* decorative gold: glows, dots, rings */
+  --accent-strong: #fdbe2b; /* filled buttons */
+  --on-accent: #0a1437; /* text on gold buttons */
+  --accent-text: #8a5a00; /* gold-family text on paper (5.8:1) */
+  --accent-2: #3651d4; /* periwinkle support colour (5.8:1) */
+  --ring: #3651d4;
+  --glow-opacity: 0.12;
+  --noise-opacity: 0.03;
 }
 
 .dark {
-  --bg: #0a0a0f;
-  --surface: #111118;
-  --surface-2: #17171f;
-  --border: rgb(255 255 255 / 0.08);
-  --border-strong: rgb(255 255 255 / 0.16);
-  --fg: #f4f4f5;
-  --muted: #a1a1aa;
-  --accent: #8b5cf6;
-  --accent-strong: #7c3aed;
-  --accent-text: #a78bfa;
-  --cyan: #22d3ee;
-  --glow-opacity: 0.26;
-  --noise-opacity: 0.05;
+  --bg: #080c1c; /* midnight navy */
+  --surface: #0e1530;
+  --surface-2: #141d3d;
+  --border: rgb(148 163 214 / 0.14);
+  --border-strong: rgb(148 163 214 / 0.26);
+  --fg: #f3f4f8;
+  --muted: #a3abc2;
+  --accent: #fdbe2b;
+  --accent-strong: #fdbe2b;
+  --on-accent: #0a1437;
+  --accent-text: #fdc94f;
+  --accent-2: #8fa8ff;
+  --ring: #fdbe2b;
+  --glow-opacity: 0.22;
+  --noise-opacity: 0.045;
 }
 
 @theme inline {
@@ -50,11 +56,13 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
   --color-accent-text: var(--accent-text);
-  --color-cyan: var(--cyan);
+  --color-accent-2: var(--accent-2);
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 }
 
 @layer base {
@@ -68,7 +76,9 @@
 
   body {
     @apply bg-bg font-sans text-fg antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   /* Fine film grain over the whole page for depth. */
@@ -99,7 +109,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -208,5 +218,34 @@
   }
   100% {
     transform: translateY(200%);
+  }
+}
+
+/* An accent word in headings: <em>work</em> renders in an elegant serif italic. */
+h1 em,
+h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--accent-text);
+}
+
+/* Faint grid behind the hero, fading out towards the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+/* Outlined text, used for the surname in the hero. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+
+  @media (width >= 40rem) {
+    -webkit-text-stroke-width: 2px;
   }
 }

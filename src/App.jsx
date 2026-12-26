@@ -14,16 +14,28 @@ import CaseStudy from './pages/CaseStudy'
 import CvPage from './pages/CvPage'
 import NotFound from './pages/NotFound'
 import { currentRoute } from './lib/routes'
+import { cn } from './lib/cn'
 
 function BackgroundGlow() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden">
+    <div
+      aria-hidden="true"
+      className={cn('pointer-events-none fixed inset-0 -z-10 overflow-hidden', 'print:hidden')}
+    >
       <div
-        className="absolute -top-[20%] -left-[10%] size-[60vmax] rounded-full bg-accent blur-[120px] motion-safe:animate-drift"
+        className={cn(
+          'absolute size-[60vmax] rounded-full',
+          '-top-[20%] -left-[10%] bg-accent-2 blur-[120px]',
+          'motion-safe:animate-drift',
+        )}
         style={{ opacity: 'var(--glow-opacity)' }}
       />
       <div
-        className="absolute -right-[15%] -bottom-[25%] size-[45vmax] rounded-full bg-cyan blur-[140px] motion-safe:animate-drift [animation-delay:-9s]"
+        className={cn(
+          'absolute size-[40vmax] rounded-full',
+          '-right-[15%] -bottom-[25%] bg-accent blur-[150px] [animation-delay:-9s]',
+          'motion-safe:animate-drift',
+        )}
         style={{ opacity: 'calc(var(--glow-opacity) * 0.5)' }}
       />
     </div>
@@ -65,7 +77,11 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white print:hidden"
+        className={cn(
+          'sr-only',
+          'focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg',
+          'focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-on-accent print:hidden',
+        )}
       >
         Skip to content
       </a>
